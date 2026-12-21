@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PrediQ · Manager approval</title>
+<style>
+body { color-scheme: dark; background: #101928; color: #e4eefa;
+       font: 18px system-ui; max-width: 960px; margin: 10vh auto; }
+table { border-collapse: collapse; width: 100%; background: #132031; }
+th, td { text-align: left; padding: 16px; border-bottom: 1px solid #38485c; }
+th { background: #1a2639; }
+button { font: inherit; padding: 6px 18px; border: none; border-radius: 6px;
+         cursor: pointer; color: inherit; background: #293a53; }
+button:hover, button:focus { background: #54ddc2; color: #101928; }
+output { display: block; padding: 16px 0; color: #54ddc2; }
+</style>
+<h1>Orders</h1>
+<table>
+  <thead><tr><th>Customer</th><th>Amount</th><th>Tier</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr data-amount="250" data-currency="USD" data-tier="Gold" data-status="pending">
+      <td>Alex Smith</td><td>250 USD</td><td>Gold</td><td>pending</td><td><button>Refund</button></td>
+    </tr>
+    <tr data-amount="400" data-currency="EUR" data-tier="Silver" data-status="pending">
+      <td>Alex Smith</td><td>400 EUR</td><td>Silver</td><td>pending</td><td><button>Refund</button></td>
+    </tr>
+    <tr data-amount="80000" data-currency="JPY" data-tier="Platinum" data-status="archived">
+      <td>Alex Smith</td><td>80,000 JPY</td><td>Platinum</td><td>archived</td><td><button>Refund</button></td>
+    </tr>
+  </tbody>
+</table>
+<output></output>
+<script>
+document.querySelector("table").addEventListener("click", event => {
+    if (event.target.matches("button"))
+        document.querySelector("output").textContent += event.target.closest("tr").dataset.tier;
+});
+</script>
+</html>

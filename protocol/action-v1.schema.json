@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrediQ terminal action v1",
+  "description": "One command. The session and uniquely resolved target are bound separately.",
+  "type": "object",
+  "required": ["version", "op"],
+  "properties": {
+    "version": { "const": 1 },
+    "op": { "enum": ["click", "clear", "fill"] },
+    "text": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "if": { "properties": { "op": { "const": "fill" } } },
+  "then": { "required": ["text"] },
+  "else": { "not": { "required": ["text"] } }
+}

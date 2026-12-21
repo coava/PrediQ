@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../approval.html" Link="approval.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../customers.html" Link="customers.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../boundaries.html" Link="boundaries.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../gates.html" Link="gates.html" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../sdk/csharp/PrediQ.Playwright/PrediQ.Playwright.csproj" />
+  </ItemGroup>
+</Project>

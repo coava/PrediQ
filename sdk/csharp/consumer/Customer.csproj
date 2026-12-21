@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PrediQ.Cdp" Version="[0.3.0]" />
+    <None Update="customers.html;gates.html;boundaries.html;gates.json;customers.json;invoices.json;alex.query.json;alex.answer.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>

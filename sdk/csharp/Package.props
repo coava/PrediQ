@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>$(MSBuildProjectName)</PackageId>
+    <Version>0.3.0</Version>
+    <Authors>coava.k;Claude (Anthropic);Codex (OpenAI)</Authors>
+    <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>PrediQ;automation;testing;$(MSBuildProjectName)</PackageTags>
+    <!-- Keep the builder's folders out of release packages. hatch_build.py uses the same Rust flag. -->
+    <PathMap Condition="'$(Configuration)' == 'Release'">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../'))=/_/</PathMap>
+    <CargoEnvironment Condition="'$(Configuration)' == 'Release'">CARGO_ENCODED_RUSTFLAGS=--remap-path-prefix=$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))=~</CargoEnvironment>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)../../LICENSE-*" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

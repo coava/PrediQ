@@ -1,0 +1,11 @@
+[
+  {"id":"table","tag":"table"},
+  {"id":"pat","parent":"table","tag":"tr"},
+  {"id":"pat-email","parent":"pat","tag":"td","text":"pat@example.test"},
+  {"id":"pat-action","parent":"pat","tag":"td"},
+  {"id":"pat-edit","parent":"pat-action","tag":"button","text":"Edit","attributes":{"data-status":"active"}},
+  {"id":"alex","parent":"table","tag":"tr"},
+  {"id":"alex-email","parent":"alex","tag":"td","text":"alex@example.test"},
+  {"id":"alex-action","parent":"alex","tag":"td"},
+  {"id":"alex-edit","parent":"alex-action","tag":"button","text":"Edit","attributes":{"data-status":"active"}}
+]

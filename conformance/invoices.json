@@ -1,0 +1,15 @@
+[
+  {"id":"table","tag":"table"},
+  {"id":"paid","parent":"table","tag":"tr","attributes":{"data-status":"paid","data-vendor":"ACME","data-cents":"1500000"}},
+  {"id":"paid-cell","parent":"paid","tag":"td"},
+  {"id":"paid-action","parent":"paid-cell","tag":"button","text":"Approve"},
+  {"id":"boundary","parent":"table","tag":"tr","attributes":{"data-status":"pending","data-vendor":"NORTH","data-cents":"1000000"}},
+  {"id":"boundary-cell","parent":"boundary","tag":"td"},
+  {"id":"boundary-action","parent":"boundary-cell","tag":"button","text":"Approve"},
+  {"id":"untrusted","parent":"table","tag":"tr","attributes":{"data-status":"pending","data-vendor":"OTHER","data-cents":"1200000"}},
+  {"id":"untrusted-cell","parent":"untrusted","tag":"td"},
+  {"id":"untrusted-action","parent":"untrusted-cell","tag":"button","text":"Approve"},
+  {"id":"eligible","parent":"table","tag":"tr","attributes":{"data-status":"pending","data-vendor":"ACME","data-cents":"1000001"}},
+  {"id":"eligible-cell","parent":"eligible","tag":"td"},
+  {"id":"eligible-action","parent":"eligible-cell","tag":"button","text":"Approve"}
+]

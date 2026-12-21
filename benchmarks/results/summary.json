@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "chrome": "159.0.8154.59",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.12",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "seed": 731,
+    "versions": {
+      "selenium": "4.55.0",
+      "playwright": "1.66.0"
+    },
+    "setup_seconds": 1.22,
+    "corpus_sha256": "1bc8603c6a5b0f21c9ca976363ba1debf2eed8a26d142df9890826e690c7ddfa",
+    "reps": 30
+  },
+  "base": {
+    "xpath": {
+      "total": 250,
+      "passed": 250,
+      "preserved": 100,
+      "repairs": [],
+      "median_ms": 3.8976,
+      "p95_ms": 4.6237
+    },
+    "playwright": {
+      "total": 250,
+      "passed": 248,
+      "preserved": 100,
+      "repairs": [
+        27,
+        28
+      ],
+      "median_ms": 2.9541,
+      "p95_ms": 3.8239
+    },
+    "prediq": {
+      "total": 250,
+      "passed": 250,
+      "preserved": 100,
+      "repairs": [],
+      "median_ms": 4.119,
+      "p95_ms": 4.8928
+    }
+  },
+  "synthetic": {
+    "xpath": {
+      "total": 50,
+      "passed": 50,
+      "preserved": 20,
+      "repairs": [],
+      "median_ms": 7.7445,
+      "p95_ms": 8.8958
+    },
+    "playwright": {
+      "total": 50,
+      "passed": 50,
+      "preserved": 20,
+      "repairs": [],
+      "median_ms": 4.5189,
+      "p95_ms": 5.5123
+    },
+    "prediq": {
+      "total": 50,
+      "passed": 50,
+      "preserved": 20,
+      "repairs": [],
+      "median_ms": 8.2002,
+      "p95_ms": 9.5372
+    }
+  },
+  "splits": {
+    "development": {
+      "xpath": {
+        "total": 200,
+        "passed": 200,
+        "preserved": 80,
+        "repairs": [],
+        "median_ms": 3.9009,
+        "p95_ms": 4.6818
+      },
+      "playwright": {
+        "total": 200,
+        "passed": 198,
+        "preserved": 80,
+        "repairs": [
+          27,
+          28
+        ],
+        "median_ms": 2.9608,
+        "p95_ms": 3.8957
+      },
+      "prediq": {
+        "total": 200,
+        "passed": 200,
+        "preserved": 80,
+        "repairs": [],
+        "median_ms": 4.1297,
+        "p95_ms": 4.9165
+      }
+    },
+    "held-out": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.8884,
+        "p95_ms": 4.4229
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 2.9355,
+        "p95_ms": 3.5436
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.073,
+        "p95_ms": 4.828
+      }
+    }
+  },
+  "groups": {
+    "1": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.973,
+        "p95_ms": 4.6555
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.0675,
+        "p95_ms": 3.9984
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.2522,
+        "p95_ms": 4.9165
+      }
+    },
+    "2": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.8253,
+        "p95_ms": 4.2058
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 2.8962,
+        "p95_ms": 3.4406
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.0917,
+        "p95_ms": 4.7265
+      }
+    },
+    "3": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.8676,
+        "p95_ms": 4.3937
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 48,
+        "preserved": 20,
+        "repairs": [
+          27,
+          28
+        ],
+        "median_ms": 2.8807,
+        "p95_ms": 3.4989
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.0205,
+        "p95_ms": 4.5442
+      }
+    },
+    "4": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.8603,
+        "p95_ms": 4.3719
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 2.91,
+        "p95_ms": 3.528
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.0257,
+        "p95_ms": 4.8579
+      }
+    },
+    "5": {
+      "xpath": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.0549,
+        "p95_ms": 5.2637
+      },
+      "playwright": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 3.1239,
+        "p95_ms": 4.3845
+      },
+      "prediq": {
+        "total": 50,
+        "passed": 50,
+        "preserved": 20,
+        "repairs": [],
+        "median_ms": 4.2373,
+        "p95_ms": 5.4129
+      }
+    }
+  },
+  "failures": [
+    {
+      "case": 27,
+      "group": 3,
+      "split": "development",
+      "variant": "ambiguous",
+      "method": "playwright",
+      "expected": 2,
+      "policy": null,
+      "error": "wrong identities: expected 2, got 1",
+      "protocol_messages": null,
+      "wire_bytes": null,
+      "lookup_calls": 1,
+      "plan": null,
+      "ms": []
+    },
+    {
+      "case": 28,
+      "group": 3,
+      "split": "development",
+      "variant": "ambiguous",
+      "method": "playwright",
+      "expected": 2,
+      "policy": null,
+      "error": "wrong identities: expected 2, got 1",
+      "protocol_messages": null,
+      "wire_bytes": null,
+      "lookup_calls": 1,
+      "plan": null,
+      "ms": []
+    }
+  ]
+}

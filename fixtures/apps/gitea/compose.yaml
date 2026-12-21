@@ -1,0 +1,30 @@
+# Self-hosted Gitea (code hosting) for mining PrediQ tasks (learning note 10).
+# Held out: its tasks are for evaluation only, never for teachers or training.
+# Local only: http://localhost:8083. Start and seed with setup.ps1.
+name: prediq-gitea
+
+services:
+  gitea:
+    image: gitea/gitea:1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8083:3000"
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__ROOT_URL: http://localhost:8083/
+      GITEA__server__DISABLE_SSH: "true"
+      # Configured here, so the web installer is skipped.
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__security__SECRET_KEY: ${SECRET_KEY:?run setup.ps1}
+      GITEA__security__INTERNAL_TOKEN: ${INTERNAL_TOKEN:?run setup.ps1}
+      # Anonymous visitors can browse everything; nobody can sign up.
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__service__REQUIRE_SIGNIN_VIEW: "false"
+      GITEA__mailer__ENABLED: "false"
+    volumes:
+      - data:/data
+
+volumes:
+  data:

@@ -1,0 +1,5 @@
+# Normalize text in the index and keep checkouts consistent across platforms.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.zip binary

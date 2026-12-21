@@ -1,0 +1,10 @@
+{
+  "label": "保存 Ω",
+  "ordered": ["q7", "b1", "x2"],
+  "missingNote": ["q7", "b1"],
+  "owner": "q7",
+  "vectors": [
+    {"snapshot":"customers.json", "text":"Edit", "ids":["pat-edit","alex-edit"]},
+    {"snapshot":"invoices.json", "text":"Approve", "ids":["paid-action","boundary-action","untrusted-action","eligible-action"]}
+  ]
+}

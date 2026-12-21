@@ -1,0 +1,32 @@
+[package]
+name = "prediq-browser"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+prediq-optimizer = { path = "../prediq-optimizer" }
+prediq = { path = "../prediq" }
+serde_json.workspace = true
+thiserror.workspace = true
+ureq = { version = "3", default-features = false, features = ["json"] }
+tempfile = "3"
+tungstenite = "0.28"
+
+[[example]]
+name = "browser"
+path = "../../examples/browser.rs"
+
+[[example]]
+name = "record"
+path = "../../examples/record.rs"
+
+[[example]]
+name = "benchmark"
+path = "../../examples/benchmark.rs"
+
+[[example]]
+name = "scale"
+path = "../../examples/scale.rs"

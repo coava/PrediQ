@@ -1,0 +1,3 @@
+interface:
+  display_name: "PrediQ testing"
+  short_description: "Run targeted conformance checks"

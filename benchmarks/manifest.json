@@ -1,0 +1,452 @@
+[
+  {
+    "id": 1,
+    "name": "Tags cell for a named file",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L102",
+    "xpath": "//*[@data-test-resource-name=\"Plan\"]/ancestor::tr//td[contains(@class, \"oc-table-data-cell-tags\")]",
+    "policy": "ratio",
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 2,
+    "name": "Lock indicator in a file row",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L131",
+    "xpath": "//*[@data-test-resource-name=\"Plan\"]/ancestor::tr//td//span[@data-test-indicator-type=\"resource-locked\"]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 3,
+    "name": "Thumbnail in a resource row",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L138",
+    "xpath": "//span[@data-test-resource-name=\"Plan\"]/ancestor::tr[contains(@class, \"oc-tbody-tr\")]//img[contains(@class,\"oc-resource-thumbnail\")]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 4,
+    "name": "User marker for the selected file",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/share/utils.ts#L5",
+    "xpath": "//*[@data-test-resource-name=\"Plan\"]/ancestor::tr//span[@data-test-user-name=\"Alex\"]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 5,
+    "name": "Peer cell in a ScienceMesh connection",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/federation/actions.ts#L13",
+    "xpath": "//div[@id=\"sciencemesh-connections\"]//td[text()=\"Plan\"]/parent::tr/td[text()=\"Alex\"]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 6,
+    "name": "Edit a named volume from its action cell",
+    "source": "https://github.com/openstack/horizon/blob/b27f441a065ec0630caf0e41b7fd40d8066fa693/openstack_dashboard/test/selenium/integration/test_volumes.py#L375",
+    "xpath": ".//tr[@data-display='Plan']/td[@class='actions_column']/div/a[normalize-space()='Edit Volume']",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 7,
+    "name": "Second link in a specified row and column",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/JobsGridPortlet.java#L71",
+    "xpath": "//tbody/tr[2]/td[3]/a[2]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 8,
+    "name": "First element under the RAW link’s grandparent",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/job_config_history/JobConfigHistory.java#L50",
+    "xpath": "//table//a[text()='(RAW)']/../../*[1]",
+    "policy": null,
+    "split": "development",
+    "group": 1
+  },
+  {
+    "id": 9,
+    "name": "Rows identified by test metadata",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/junit/TestReport.java#L53",
+    "xpath": "//tr[td[@data='Plan']]",
+    "policy": "member",
+    "split": "held-out",
+    "group": 1
+  },
+  {
+    "id": 10,
+    "name": "Second job group in the pipeline table",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/stageview/StageView.java#L30",
+    "xpath": "//*[@id=\"pipeline-box\"]/div/div/table/tbody[2]",
+    "policy": null,
+    "split": "held-out",
+    "group": 1
+  },
+  {
+    "id": 11,
+    "name": "Role toggle belonging to a public link",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/link/actions.ts#L70",
+    "xpath": "//span[contains(@class, \"files-links-name\") and text()=\"Plan\"]//ancestor::li//button[contains(@class, \"link-role-dropdown-toggle\")]",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 12,
+    "name": "Download within the matching application item",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-store/actions.ts#L9",
+    "xpath": "//a[contains(., \"Plan\")]/ancestor::li//button[.//span[text()=\"Download\"]]",
+    "policy": "due",
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 13,
+    "name": "Download a specific application version",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-store/actions.ts#L10",
+    "xpath": "//tr[@data-item-id=\"Plan\"]//button[.//span[text()=\"Download\"]]",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 14,
+    "name": "Resource name inside search previews",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L91",
+    "xpath": "//div[@id=\"files-global-search-options\"]//li[contains(@class,\"preview\")]//span[@class=\"oc-resource-name\"]",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 15,
+    "name": "Named action in the file sidebar",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L79",
+    "xpath": "//div[contains(@class, \"files-side-bar\")]//*[contains(@data-testid, \"action-handler\")]//span[text()=\"Plan\"]",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 16,
+    "name": "Button associated with a DSL target field",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/job_dsl/JobDslBuildStep.java#L26",
+    "xpath": "//div[div/input[@id='textarea._.targets' and @name='_.targets']]//*[@type='button']",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 17,
+    "name": "Advanced controls for an SVN setting",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/subversion/SubversionScm.java#L25",
+    "xpath": "//td[table/tbody/tr/td[@class='setting-main']/input[@name='_.ignoreDirPropChanges']]/div[@class='advancedLink']//button",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 18,
+    "name": "First description block within the view message",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/read/MainPanel.java#L16",
+    "xpath": "//div[@id=\"main-panel\"]/div[@id=\"view-message\"]/div[@id=\"description\"]/div[1]",
+    "policy": null,
+    "split": "development",
+    "group": 2
+  },
+  {
+    "id": 19,
+    "name": "Active tab link in the main panel",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/read/MainPanel.java#L14",
+    "xpath": "//div[@id=\"main-panel\"]//div[@class=\"tab active\"]/a",
+    "policy": null,
+    "split": "held-out",
+    "group": 2
+  },
+  {
+    "id": 20,
+    "name": "Project scan link identified by its child label",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/test/java/plugins/GitLabPluginTest.java#L365",
+    "xpath": "//a[span[@class='task-link-text' and text()='Scan GitLab Project Now']]",
+    "policy": "permitted",
+    "split": "held-out",
+    "group": 2
+  },
+  {
+    "id": 21,
+    "name": "In-app preference to the right of a named account setting",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/account/actions.ts#L17",
+    "xpath": "//div[@class=\"account-table\"]//td[text()=\"Plan\"]//following-sibling::td//span//input[@aria-label=\"In-App\"]",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 22,
+    "name": "Public link paragraphs after a heading",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/link/actions.ts#L74",
+    "xpath": "//ul//h4[text()='Plan']/following-sibling::div//p",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 23,
+    "name": "Form containing a password-protection notice",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/page/public.ts#L15",
+    "xpath": "//span[contains(text(),\"password-protected\")]/ancestor::form",
+    "policy": "similar",
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 24,
+    "name": "List item owning a breadcrumb label",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L47",
+    "xpath": "//*[@id=\"files-breadcrumb\"]//span[text()='Plan']//ancestor::li",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 25,
+    "name": "Div siblings after the field label",
+    "source": "https://github.com/openstack/horizon/blob/b27f441a065ec0630caf0e41b7fd40d8066fa693/openstack_dashboard/test/selenium/widgets.py#L84",
+    "xpath": ".//*[@for='Plan']/following-sibling::div",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 26,
+    "name": "Descendants of data cells in a labeled row",
+    "source": "https://github.com/openstack/horizon/blob/b27f441a065ec0630caf0e41b7fd40d8066fa693/openstack_dashboard/test/selenium/widgets.py#L153",
+    "xpath": ".//*[text()='Plan']//ancestor::tr/td//*",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 27,
+    "name": "First span after a named category anchor",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/logparser/LogParserOutputPage.java#L142",
+    "xpath": "//a[@name='PLAN1']/following-sibling::span[1]",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 28,
+    "name": "First span after the paragraph owning a category anchor",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/logparser/LogParserOutputPage.java#L146",
+    "xpath": "//a[@name='PLAN1']/parent::p/following-sibling::span[1]",
+    "policy": null,
+    "split": "development",
+    "group": 3
+  },
+  {
+    "id": 29,
+    "name": "Diff links following the matching filename",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/Changes.java#L40",
+    "xpath": "//a[text()='/Plan']/following-sibling::a[text()='(diff)']",
+    "policy": null,
+    "split": "held-out",
+    "group": 3
+  },
+  {
+    "id": 30,
+    "name": "Plugin row identified by an input name prefix",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/PluginManager.java#L309",
+    "xpath": "//input[starts-with(@name,'plugin.Plan.')]/ancestor::tr",
+    "policy": "ratio",
+    "split": "held-out",
+    "group": 3
+  },
+  {
+    "id": 31,
+    "name": "Default view by option text or stored value",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/nested_view/NestedView.java#L25",
+    "xpath": "//select[@name='defaultView' or @name='_.defaultViewName']/option[normalize-space(.)='Plan' or @value='Plan']",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 32,
+    "name": "View link outside an active tab",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/nested_view/NestedView.java#L36",
+    "xpath": "//*[contains(@class, 'inactive') or not(contains(@class, 'active'))]/a[text()='Plan']",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 33,
+    "name": "Console link labeled by a span or an image",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/BuildHistory.java#L38",
+    "xpath": "//a[@href]/span[text() = 'Console output']/.. | //a[@href][img/@alt = 'Console output']",
+    "policy": "member",
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 34,
+    "name": "Submit action in either footer markup",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/ConfigurablePageObject.java#L50",
+    "xpath": "//div[contains(@class, 'bottom-sticker-inner')]//input[@type='submit'] | //div[contains(@class, 'bottom-sticker-inner')]//button[contains(@name, 'Submit')]",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 35,
+    "name": "Add Parameter excluding the top duplicate",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/Job.java#L399",
+    "xpath": "//button[normalize-space(string(.)) = 'Add Parameter' and not(contains(@class, 'hetero-list-add-top'))]",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 36,
+    "name": "Unselected plugin choices under a category",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/WizardCustomizeJenkins.java#L140",
+    "xpath": "//div[contains(@class, 'plugins-for-category')]/div[contains(@class, 'plugin') and not(contains(@class, 'selected'))]",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 37,
+    "name": "Disk graph using either URL convention",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/test/java/plugins/DiskUsagePluginTest.java#L98",
+    "xpath": "//img[@src='disk-usage/graph/png' or starts-with(@src, 'diskUsage/graph/png')]",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 38,
+    "name": "Sign out through a link or a button",
+    "source": "https://github.com/openstack/horizon/blob/b27f441a065ec0630caf0e41b7fd40d8066fa693/openstack_dashboard/test/selenium/integration/test_federation_login.py#L267",
+    "xpath": "//*[self::a or self::button][contains(normalize-space(.), 'Sign Out')]",
+    "policy": null,
+    "split": "development",
+    "group": 4
+  },
+  {
+    "id": 39,
+    "name": "Task label in either navigation layout",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/Matchers.java#L104",
+    "xpath": "//div[@id='tasks']/div/span/a/span[text()='Plan'] | //div[@id='tasks']/div/a[text()='Plan']",
+    "policy": null,
+    "split": "held-out",
+    "group": 4
+  },
+  {
+    "id": 40,
+    "name": "Delete button for a named column",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/controls/ColumnsArea.java#L36",
+    "xpath": "//div[@name='columns' and contains(.,'Plan')]//button[@title='Delete']",
+    "policy": "due",
+    "split": "held-out",
+    "group": 4
+  },
+  {
+    "id": 41,
+    "name": "Sharing action for a named resource",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/share/actions.ts#L14",
+    "xpath": "//*[@data-test-resource-name=\"Plan\"]/ancestor::tr//button[contains(@class, \"files-quick-action-show-shares\")]",
+    "policy": "permitted",
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 42,
+    "name": "Parameterized action in a resource row",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/share/actions.ts#L18",
+    "xpath": "//*[@data-test-resource-name=\"Plan\"]/ancestor::tr//button[contains(@class, \"oc-files-actions-move-trigger\")]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 43,
+    "name": "Deselect button for a selected tag",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L106",
+    "xpath": "//span[contains(@class, \"tags-select-tag\")]//span[text()=\"Plan\"]//ancestor::span//button[contains(@class, \"vs__deselect\")]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 44,
+    "name": "True option of the title-only search filter",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/search/actions.ts#L17",
+    "xpath": "//div[contains(@class,\"files-search-filter-title-only\")]//button[contains(@class,\"item-inline-filter-option\") and contains(@id,\"true\")]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 45,
+    "name": "Pause control while uploads change state",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/resource/actions.ts#L124",
+    "xpath": "//button[contains(@id, \"pause-upload\") and @aria-label=\"Pause upload\"]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 46,
+    "name": "Rename label within a generated dropdown",
+    "source": "https://github.com/owncloud/web/blob/b16a34fdf5569d2fd63b1ff3c575c1a4ee569ad3/tests/e2e/support/objects/app-files/link/actions.ts#L81",
+    "xpath": "//div[contains(@id,\"edit-public-link-dropdown\")]//button/span[text()=\"Rename\"]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 47,
+    "name": "Pending or installing log entries",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/UpdateCenter.java#L85",
+    "xpath": "//*[@id='log']//*[contains(.,'Pending') or contains(.,'Installing')]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 48,
+    "name": "Repository scan task under either label",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/po/WorkflowMultiBranchJob.java#L71",
+    "xpath": "//div[@class=\"task\"]//*[text()=\"Scan Repository\" or text()=\"Branch Indexing\"]",
+    "policy": null,
+    "split": "development",
+    "group": 5
+  },
+  {
+    "id": 49,
+    "name": "Executor heading across two layouts",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/read/BuildExecutorStatus.java#L23",
+    "xpath": "//div[@class=\"computer-caption\"] | //table//th",
+    "policy": null,
+    "split": "held-out",
+    "group": 5
+  },
+  {
+    "id": 50,
+    "name": "Named project in the first cell of a second table",
+    "source": "https://github.com/jenkinsci/acceptance-test-harness/blob/ab9fd210de30b04d56441811a6f4808a47c383df/src/main/java/org/jenkinsci/test/acceptance/plugins/dashboard_view/DashboardView.java#L223",
+    "xpath": "//table[2]//td[1]/div[contains(.,'Plan')]",
+    "policy": "similar",
+    "split": "held-out",
+    "group": 5
+  }
+]

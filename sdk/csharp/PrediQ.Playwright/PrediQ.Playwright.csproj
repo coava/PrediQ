@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Native Playwright locators and pinned element handles with PrediQ queries for Windows x64.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PrediQ.Cdp/PrediQ.Cdp.csproj" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
+    <EmbeddedResource Include="../../../browser-runtime/playwright.js" LogicalName="PrediQ.playwright.js" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,187 @@
+# Finding the right Alex Smith
+
+[PrediQ](../README.md) · [Quick starts](../README.md#use-prediq-in-your-own-project)
+
+### Which Alex Smith spent more than $200?
+
+**Two Alex Smiths. Two Refund buttons. Find the one for the order over $200.** The name matches both rows. Only the $250 order qualifies.
+
+![Two Alex Smith orders for $40 and $250, each with a Refund button. The $250 order is highlighted.](images/alex-amount-orders.png)
+
+The amount is formatted text in a table cell. The button lives in a different cell of the same row.
+
+![DOM tree showing both Refund buttons and the $250.00 amount in the second row.](images/alex-amount-dom.png)
+
+#### Selenium + XPath
+
+```xpath
+//tr[
+    td[1]='Alex Smith'
+    and number(translate(normalize-space(td[3]), '$,', '')) > 200
+]//button[normalize-space(.)='Refund']
+```
+
+Read the expression from the inside out. Take the third cell, normalize whitespace, strip dollar signs and commas, convert to a number, then compare. Swap Email and Amount and `td[3]` now reads an email address. The comparison silently returns no matches. You can derive the positions from the headers in XPath, but that adds another lookup for each column.
+
+#### Playwright with Python
+
+Playwright can reuse that XPath. To follow the headers instead, this version builds a column map, parses the prices and checks the qualifying rows in Python. It assumes a settled table with unique headers.
+
+```python
+from decimal import Decimal
+
+table = pw.get_by_role("table")
+headers = table.get_by_role("columnheader").all_inner_texts()
+customer, amount = headers.index("Customer"), headers.index("Amount")
+eligible = []
+for order in table.locator("tbody > tr").all():
+    cells = order.get_by_role("cell")
+    if cells.nth(customer).inner_text() != "Alex Smith":
+        continue
+    price = cells.nth(amount).inner_text().removeprefix("$").replace(",", "")
+    if Decimal(price) > 200:
+        eligible.append(order)
+
+if len(eligible) != 1:
+    raise ValueError(f"Expected one eligible order, found {len(eligible)}")
+refund = eligible[0].get_by_role("button", name="Refund", exact=True)
+```
+
+#### PrediQ with Python
+
+```python
+from prediq import button, column, row
+
+order = row().has_columns(
+    column("Customer").text("Alex Smith"),
+    column("Amount").currency().gt(200),
+)
+refund = page.within(order).find(button("Refund"))
+```
+
+**The same query finds the $250 order after the columns move.** If both amounts exceed $200, `within` raises `AmbiguousMatch` before searching for a button.
+
+This Python helper uses a full snapshot. It matches exact header text in a single `thead` row of `th` cells over a rectangular `tbody`. Missing headers yield no match. Duplicate requested headers, unsupported spans and invalid prices in evaluated cells raise `PredicateError`. Use US dollar strings such as `$250` or `$1,250.50` and an integer or `Decimal` threshold in dollars. For multiple currencies, see the three-order example below.
+
+### After the refund, one button remains
+
+The $250 order has now been refunded. A second lookup by name still finds a unique Refund button, but it belongs to the **$40 order**.
+
+![Orders page showing two Alex Smiths. Only the $40 order has a Refund button. The $250 order is already refunded.](images/alex-orders.png)
+
+The DOM shows how the ambiguity disappears. Both rows match the name. Searching their descendants for a button drops the second row from the results.
+
+![DOM tree with two matching tr elements and one Refund button under the first row.](images/alex-dom.png)
+
+### What each query finds
+
+```python
+# Selenium + XPath: one button, on the $40 order.
+driver.find_element(By.XPATH, "//tr[td='Alex Smith']//button[.='Refund']")
+
+# Playwright: two rows, but only one button passes the final locator.
+rows = pw.get_by_role("row").filter(
+    has=pw.get_by_role("cell", name="Alex Smith", exact=True)
+)
+assert rows.get_by_role("button", name="Refund").count() == 1
+
+# PrediQ: AmbiguousMatch at step 0. The button search never runs.
+alex = row().has_cell(cell().text("Alex Smith"))
+page.within(alex).find(button("Refund"))
+```
+
+Use the email to identify the intended order. On this page, the row now resolves and the button lookup raises `NoMatch`. The other customer's refund stays out of scope.
+
+```python
+customer = row().has_cell(cell().text("alex.smith@south.test"))
+page.within(customer).find(button("Refund"))
+```
+
+### Three Alex Smiths, three Refund buttons, one eligible order
+
+**Which Alex Smith needs manager approval?** All three orders have a Refund button. Only pending orders qualify, and the amount in US dollars must exceed the customer's membership limit.
+
+![Three Alex Smith orders with identical Refund buttons. The pending 400 EUR Silver order is highlighted.](images/alex-approval-orders.png)
+
+The Gold order is below its $300 limit. The Platinum order is archived. **Silver qualifies** because €400 converts to $440, above the $400 limit.
+
+Each row exposes the policy inputs as attributes. Here’s the relevant part of the DOM.
+
+![Simplified DOM tree with data-amount, data-currency, data-tier and data-status on each row. The Silver row owns the highlighted Refund button.](images/alex-approval-dom.png)
+
+Suppose your application already uses this Python function. Can your locator call it directly?
+
+```python
+from decimal import Decimal
+
+# Fixed example rates and USD limits for this lookup.
+rates = {"USD": Decimal("1"), "EUR": Decimal("1.10"), "JPY": Decimal("0.007")}
+limits = {"Gold": 300, "Silver": 400, "Platinum": 500}
+
+def requires_approval(amount, currency, tier):
+    return Decimal(amount) * rates[currency] > limits[tier]
+```
+
+#### Selenium + XPath — the policy stays outside XPath
+
+```xpath
+//tr[td='Alex Smith' and @data-status='pending']
+```
+
+This selects **two rows**. Browser XPath can compare numbers, but it cannot call `requires_approval`. You would have to duplicate the rates and limits in the expression or pass the candidates to Python.
+
+#### Playwright — collect, filter and check the rows yourself
+
+Playwright can solve the task in Python. Its locator filters cannot invoke the Python policy directly. On this settled table, the test reads each candidate's attributes, keeps the eligible rows and checks their count before locating Refund.
+
+```python
+pending = pw.locator('tr[data-status="pending"]').filter(
+    has=pw.get_by_role("cell", name="Alex Smith", exact=True)
+)
+eligible = []
+for order in pending.all():
+    if requires_approval(
+        order.get_attribute("data-amount"),
+        order.get_attribute("data-currency"),
+        order.get_attribute("data-tier"),
+    ):
+        eligible.append(order)
+
+if len(eligible) != 1:
+    raise ValueError(f"Expected one eligible order, found {len(eligible)}")
+refund = eligible[0].get_by_role("button", name="Refund", exact=True)
+```
+
+#### PrediQ — use the policy inside the query
+
+Declare the fields the function needs. PrediQ supplies them to the Python callback, then `within` requires exactly one eligible row before `find` looks for its button.
+
+```python
+from prediq import attr, button, cell, row
+
+pending = row().has_cell(cell().text("Alex Smith")).attr("data-status", "pending")
+fields = attr("data-amount"), attr("data-currency"), attr("data-tier")
+eligible = pending.reads(*fields).filter(
+    lambda f: requires_approval(f["data-amount"], f["data-currency"], f["data-tier"])
+)
+refund = page.within(eligible).find(button("Refund"))
+```
+
+Raise the Gold order to $301 and both pending orders qualify. PrediQ raises `AmbiguousMatch` at the row step. If neither qualifies, it raises `NoMatch`. The same query handles all three outcomes.
+
+### How this compares with the usual tools
+
+**YES** means the operation shown provides the check directly. **NO** means you need a different expression, an extra check or a helper.
+
+| Does the lookup… | Selenium + XPath | Playwright | PrediQ |
+| --- | --- | --- | --- |
+| Find a button by its row's contents? | **YES** — XPath predicate | **YES** — `filter(has=…)` | **YES** — `within` |
+| Reject two matching rows automatically when only one has a button? | **NO** — the XPath returns one button | **NO** — the final locator is unique | **YES** — `within` rejects the two rows |
+| Reject two matching buttons before a single click? | **NO** — `find_element` takes the first | **YES** — `click()` requires one target | **YES** — `find` requires one target |
+| Identify the ambiguous row step automatically? | **NO** — count the rows separately | **NO** — assert the row count separately | **YES** — `AmbiguousMatch` identifies the step |
+| Compare a numeric amount with a fixed limit? | **YES** — `number(@data-amount) > 200` | **YES** — use an XPath locator | **YES** — compare in `filter` |
+| Call an existing Python approval policy inside the locator? | **NO** — extract the fields first | **NO** — apply the policy outside the locator | **YES** — pass it to `filter` |
+| Use a third-party Python scorer inside the locator? | **NO** — XPath cannot call RapidFuzz | **NO** — page evaluation runs JavaScript | **YES** — call it from the predicate |
+| Automatically require one eligible row after Python filtering? | **NO** — check the filtered list | **NO** — check the filtered list | **YES** — `within(eligible)` checks the result |
+
+For the same row guarantee in Selenium, check the size of `find_elements` before searching inside the row. In Playwright, use `expect(rows).to_have_count(1)` before the action. PrediQ makes that check part of every explicit scope.

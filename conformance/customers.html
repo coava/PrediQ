@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>PrediQ · Customers</title>
+<style>
+body{max-width:720px;margin:10vh auto;font:18px system-ui;color:#142b3f;background:#f4f8fa}
+table,form{background:white;border-radius:12px;padding:20px;width:100%;box-sizing:border-box}
+th,td{text-align:left;padding:12px}button,input{font:inherit;border-radius:6px;padding:6px 12px}
+button{background:#086450;color:white;border:none;cursor:pointer}form{margin-top:16px}
+</style>
+<h1>Customers</h1>
+<table>
+<thead><tr><th>Customer</th><th>Email</th><th>City</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Alex Smith</td><td>pat@example.test</td><td>Portland</td><td><button>Edit</button></td></tr>
+<tr><td>Alex Smith</td><td>alex@example.test</td><td>Seattle</td><td><button><span>Edit</span></button></td></tr>
+</tbody></table>
+<form hidden><p></p><label>City <input id="city"></label> <button>Save</button></form>
+<p id="result">Ready</p>
+<script>
+const form = document.querySelector("form"), city = document.querySelector("#city");
+let active, opens = 0, saves = 0;
+for (const button of document.querySelectorAll("td button")) {
+    button.onclick = () => {
+        active = button.closest("tr");
+        opens++;
+        form.querySelector("p").textContent = active.cells[1].textContent;
+        city.value = active.cells[2].textContent;
+        form.hidden = false;
+    };
+}
+form.onsubmit = event => {
+    event.preventDefault();
+    active.cells[2].textContent = city.value;
+    saves++;
+    form.hidden = true;
+    document.querySelector("#result").textContent =
+        [active.cells[1].textContent, active.cells[2].textContent,
+         document.querySelector("tbody").rows[0].cells[2].textContent, opens, saves].join(" | ");
+};
+</script></html>

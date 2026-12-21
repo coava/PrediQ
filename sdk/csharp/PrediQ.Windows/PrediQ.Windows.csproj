@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>PrediQ</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Optional PrediQ adapter for existing Windows UI Automation elements.</Description>
+    <Repo>$(MSBuildThisFileDirectory)../../../</Repo>
+    <NativeTargetDir Condition="'$(CARGO_TARGET_DIR)' == ''">$(Repo)target</NativeTargetDir>
+    <NativeTargetDir Condition="'$(CARGO_TARGET_DIR)' != ''">$([System.IO.Path]::GetFullPath('$(CARGO_TARGET_DIR)', '$([System.IO.Path]::GetFullPath($(Repo)))'))</NativeTargetDir>
+    <Profile>debug</Profile>
+    <Profile Condition="'$(Configuration)'=='Release'">release</Profile>
+    <ReleaseFlag Condition="'$(Profile)'=='release'">--release</ReleaseFlag>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PrediQ/PrediQ.csproj" />
+    <None Include="$(NativeTargetDir)/$(Profile)/prediq_native.dll" Link="prediq_native.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          Pack="true" PackagePath="runtimes/win-x64/native/" />
+  </ItemGroup>
+  <Target Name="BuildNative" BeforeTargets="PrepareForBuild">
+    <Exec WorkingDirectory="$(Repo)" EnvironmentVariables="$(CargoEnvironment)" Command="cargo build --locked -p prediq-native $(ReleaseFlag)" />
+  </Target>
+  <Target Name="CheckPackPlatform" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'win-x64'"
+           Text="Pack PrediQ.Windows with the Windows x64 SDK and Rust host." />
+  </Target>
+</Project>

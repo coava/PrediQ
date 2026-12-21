@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>PrediQ driverless Chrome adapter with the native Rust runtime for Windows x64.</Description>
+    <Repo>$(MSBuildThisFileDirectory)../../../</Repo>
+    <NativeTargetDir Condition="'$(CARGO_TARGET_DIR)' == ''">$(Repo)target</NativeTargetDir>
+    <NativeTargetDir Condition="'$(CARGO_TARGET_DIR)' != ''">$([System.IO.Path]::GetFullPath('$(CARGO_TARGET_DIR)', '$([System.IO.Path]::GetFullPath($(Repo)))'))</NativeTargetDir>
+    <NativeFile Condition="$([MSBuild]::IsOSPlatform('Windows'))">prediq_native.dll</NativeFile>
+    <NativeFile Condition="$([MSBuild]::IsOSPlatform('Linux'))">libprediq_native.so</NativeFile>
+    <NativeFile Condition="$([MSBuild]::IsOSPlatform('OSX'))">libprediq_native.dylib</NativeFile>
+    <Profile>debug</Profile>
+    <Profile Condition="'$(Configuration)'=='Release'">release</Profile>
+    <ReleaseFlag Condition="'$(Profile)'=='release'">--release</ReleaseFlag>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PrediQ.Playwright" />
+    <ProjectReference Include="../PrediQ/PrediQ.csproj" />
+    <None Include="$(NativeTargetDir)/$(Profile)/$(NativeFile)" Link="$(NativeFile)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          Pack="true" PackagePath="runtimes/win-x64/native/" />
+  </ItemGroup>
+  <Target Name="BuildNative" BeforeTargets="PrepareForBuild">
+    <Exec WorkingDirectory="$(Repo)" EnvironmentVariables="$(CargoEnvironment)" Command="cargo build --locked -p prediq-native $(ReleaseFlag)" />
+  </Target>
+  <Target Name="CheckPackPlatform" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(NETCoreSdkRuntimeIdentifier)' != 'win-x64'"
+           Text="Pack PrediQ.Cdp with the Windows x64 SDK and Rust host." />
+  </Target>
+</Project>

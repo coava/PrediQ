@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrediQ immutable snapshot v1",
+  "description": "Canonical files contain one complete record per node in preorder. IDs are unique within this document. Parent links must describe one tree rooted at root.",
+  "type": "object", "additionalProperties": false,
+  "required": ["version","root","nodes"],
+  "properties": {
+    "version": {"const": 1},
+    "root": {"type":"string","minLength":1},
+    "nodes": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/node"}}
+  },
+  "$defs": {
+    "node": {
+      "type":"object","additionalProperties":false,
+      "required":["id","parent","tag","text","attributes","value","visible","enabled","bounds"],
+      "properties":{
+        "id":{"type":"string","minLength":1},
+        "parent":{"type":["null","string"]},
+        "tag":{"type":"string","minLength":1},
+        "text":{"type":"string"},
+        "attributes":{"type":"object","additionalProperties":{"type":"string"}},
+        "value":{"type":["null","string"]},
+        "visible":{"type":"boolean"},
+        "enabled":{"type":"boolean"},
+        "bounds":{"type":["array","null"],"items":{"type":"number"},"minItems":4,"maxItems":4}
+      }
+    }
+  }
+}

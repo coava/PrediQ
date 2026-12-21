@@ -1,0 +1,17 @@
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="PrediQ-local" value="./packages" />
+    <add key="dependencies" value="https://api.nuget.org/v3/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <clear />
+    <packageSource key="PrediQ-local">
+      <package pattern="PrediQ" />
+      <package pattern="PrediQ.*" />
+    </packageSource>
+    <packageSource key="dependencies">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
+</configuration>

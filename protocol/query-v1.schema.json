@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrediQ portable query v1",
+  "description": "Host callbacks are local only. The decoder also limits UTF-8 size to 65536 bytes, expression depth to 32, and total expression count to 512.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "operation", "scopes", "predicate"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "operation": {
+      "enum": ["find", "find_all", "exists", "count", "explain"]
+    },
+    "scopes": {
+      "$comment": "An enter step must directly follow an expression. This schema rejects a leading enter step. Decoders must also reject consecutive ones with InvalidQuery.",
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/expr"
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/scope"
+      }
+    },
+    "predicate": {
+      "$ref": "#/$defs/expr"
+    }
+  },
+  "$defs": {
+    "scope": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/expr"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "boundary"],
+          "properties": {
+            "op": {
+              "const": "enter"
+            },
+            "boundary": {
+              "enum": ["shadow", "frame"]
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field"],
+          "properties": {
+            "field": {
+              "enum": ["tag", "text", "name", "value", "enabled", "visible", "child_index", "type_index"]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "name"],
+          "properties": {
+            "field": {
+              "const": "attr"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "literal": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": {
+              "const": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": {
+              "const": "boolean"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": {
+            "type": {
+              "const": "integer"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "const": "null"
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "enum": ["parent", "children", "ancestors", "descendants", "previous_siblings", "next_siblings", "row", "cells", "first_after", "siblings"]
+    },
+    "expr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right"],
+          "properties": {
+            "op": {
+              "const": "eq"
+            },
+            "left": {
+              "$ref": "#/$defs/field"
+            },
+            "right": {
+              "$ref": "#/$defs/literal"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "value"],
+          "properties": {
+            "op": {
+              "enum": ["contains", "starts_with"]
+            },
+            "left": {
+              "$ref": "#/$defs/field"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "value"],
+          "properties": {
+            "op": {
+              "const": "has_class"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args"],
+          "properties": {
+            "op": {
+              "enum": ["and", "or"]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expr"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "arg"],
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/expr"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "relation", "predicate"],
+          "properties": {
+            "op": {
+              "enum": ["any", "all"]
+            },
+            "relation": {
+              "$ref": "#/$defs/relation"
+            },
+            "predicate": {
+              "$ref": "#/$defs/expr"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-builders": {
+    "relationships": {
+      "parent": "parent",
+      "has_child": "children",
+      "inside": "ancestors",
+      "has": "descendants",
+      "preceded_by": "previous_siblings",
+      "followed_by": "next_siblings",
+      "in_row": "row",
+      "has_cell": "cells",
+      "first_after": "first_after"
+    },
+    "strings": {
+      "text": ["eq", "text"],
+      "text_contains": ["contains", "text"],
+      "id": ["eq", "attr", "id"],
+      "class_contains": ["contains", "attr", "class"]
+    },
+    "positions": {
+      "nth_child": "child_index",
+      "nth_of_type": "type_index"
+    },
+    "flags": {
+      "enabled": "enabled",
+      "visible": "visible"
+    }
+  }
+}

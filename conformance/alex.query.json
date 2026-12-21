@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "operation": "find",
+  "scopes": [
+    {
+      "op": "and",
+      "args": [
+        {"op":"eq","left":{"field":"tag"},"right":{"type":"string","value":"tr"}},
+        {"op":"any","relation":"cells","predicate":{"op":"eq","left":{"field":"text"},"right":{"type":"string","value":"alex@example.test"}}}
+      ]
+    }
+  ],
+  "predicate": {
+    "op": "and",
+    "args": [
+      {"op":"eq","left":{"field":"tag"},"right":{"type":"string","value":"button"}},
+      {"op":"eq","left":{"field":"text"},"right":{"type":"string","value":"Edit"}}
+    ]
+  }
+}

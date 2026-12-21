@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>PrediQ shared C# queries, projections and immutable element views.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PrediQ.Cdp" />
+    <InternalsVisibleTo Include="PrediQ.Selenium" />
+    <InternalsVisibleTo Include="PrediQ.Playwright" />
+    <InternalsVisibleTo Include="PrediQ.Windows" />
+    <EmbeddedResource Include="../../../browser-runtime/evaluate.js" LogicalName="PrediQ.evaluate.js" />
+  </ItemGroup>
+</Project>

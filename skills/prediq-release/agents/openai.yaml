@@ -1,0 +1,3 @@
+interface:
+  display_name: "PrediQ release"
+  short_description: "Audit package and platform readiness"

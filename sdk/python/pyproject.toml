@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prediq"
+version = "0.3.0"
+requires-python = ">=3.12"
+description = "Typed browser queries over PrediQ CDP for Windows x64"
+
+[project.optional-dependencies]
+selenium = ["selenium>=4"]
+playwright = ["playwright>=1"]
+windows = ["comtypes>=1.4.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["prediq"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]

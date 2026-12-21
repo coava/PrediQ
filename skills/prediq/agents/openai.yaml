@@ -1,0 +1,3 @@
+interface:
+  display_name: "PrediQ"
+  short_description: "Build scoped, typed UI queries"

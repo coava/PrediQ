@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Package.props" />
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Optional PrediQ adapter for existing Selenium WebDriver sessions.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../PrediQ/PrediQ.csproj" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.55.0" />
+  </ItemGroup>
+</Project>
