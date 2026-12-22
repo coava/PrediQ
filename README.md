@@ -12,6 +12,8 @@ PrediQ handles element discovery, filtering, scope resolution and ambiguity dete
 
 [Why PrediQ](#why-prediq-the-two-alex-smiths) · [Python](#python-quick-start) · [Rust](#rust-quick-start) · [C#](#c-quick-start) · [Guides](#guides) · [Roadmap](#roadmap)
 
+**[Try the interactive examples on the PrediQ website →](https://coava.github.io/PrediQ/)**
+
 [Download the offline reference (PDF)](output/pdf/PrediQ-AI-Reference.pdf?raw=true) · [Claude Code and Codex skills](docs/skills.md)
 
 <a id="why-prediq-the-two-alex-smiths"></a>
@@ -130,6 +132,8 @@ refund = page.within(
 
 This example assumes one well-formed dollar price per row. It works when columns move because it checks the cell text. If shipping or tax also starts with `$`, use `column("Amount")` to specify which price to compare.
 
+**[Try it interactively →](https://coava.github.io/PrediQ/#two-orders)** · [Full comparison with XPath and Playwright](https://coava.github.io/PrediQ/two-alex-smiths.html)
+
 <a id="approval-policy"></a>
 
 ### 2️⃣ Three Alex Smiths — Find the order that needs approval
@@ -197,6 +201,8 @@ refund = page.within(eligible).find(button("Refund"))
 ```
 
 Try one change at a time and restore it before the next test. Raise Gold to $301 and both pending orders qualify, so PrediQ raises `AmbiguousMatch`. Lower Silver to €350 ($385) and neither qualifies, so PrediQ raises `NoMatch`. Remove Silver’s Refund button at the original €400 and you also get `NoMatch`. The amount still exceeds the limit, but the row lacks the required button.
+
+**[Try it interactively →](https://coava.github.io/PrediQ/#approval)** · [Full comparison with XPath and Playwright](https://coava.github.io/PrediQ/approval.html)
 
 ### Look inside web components and iframes
 
