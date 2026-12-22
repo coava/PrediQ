@@ -26,7 +26,7 @@ function render() {
     const stopped = both && step === 'refund';
     const active = stopped ? 'scope' : step;
 
-    for (const panel of document.querySelectorAll('.hero .panel')) {
+    for (const panel of document.querySelectorAll('#two-orders .hero .panel')) {
         const result = panel.querySelector('output');
         result.classList.toggle('error', both);
         result.textContent = both ? 'AmbiguousMatch · 2 rows above $200. Lookup stopped.' : 'One qualifying row · $250.00';
@@ -78,8 +78,52 @@ document.querySelector('#more').onclick = document.querySelector('#query-more').
     render();
 };
 document.querySelector('#swap').onclick = document.querySelector('#query-swap').onclick = () => {
-    for (const row of document.querySelectorAll('.hero tr')) row.prepend(row.cells[1]);
+    for (const row of document.querySelectorAll('#two-orders tr')) row.prepend(row.cells[1]);
     render();
 };
 render();
+
+const approval = document.querySelector('#approval');
+const gold = approval.querySelector('[data-tier="Gold"]');
+const silver = approval.querySelector('[data-tier="Silver"]');
+const goldToggle = document.querySelector('#gold');
+const silverToggle = document.querySelector('#silver');
+const limits = {Gold: 300, Silver: 400, Platinum: 500};
+// Tenths of a US cent per unit of the example currencies.
+const rates = {USD: 1000, EUR: 1100, JPY: 7};
+function dollars(row) {
+    return row.dataset.amount * rates[row.dataset.currency] / 1000;
+}
+
+function showApproval() {
+    const rows = Array.from(approval.querySelectorAll('tbody tr'));
+    const eligible = rows.filter(row => row.dataset.status === 'pending' &&
+        dollars(row) > limits[row.dataset.tier]);
+    for (const row of rows) row.classList.toggle('chosen', eligible.length === 1 && row === eligible[0]);
+    const result = approval.querySelector('output');
+    result.classList.toggle('error', eligible.length !== 1);
+    if (eligible.length === 1) {
+        const tier = eligible[0].dataset.tier;
+        result.textContent = tier + ' qualifies · $' + dollars(eligible[0]) + ' exceeds $' + limits[tier] + '.';
+    } else {
+        result.textContent = eligible.length
+            ? 'AmbiguousMatch · Gold and Silver both qualify. Lookup stopped.'
+            : 'NoMatch · Neither pending order exceeds its limit.';
+    }
+}
+
+function bindAmount(button, row, alternative, symbol, restore) {
+    const original = row.dataset.amount;
+    const label = button.textContent;
+    button.onclick = () => {
+        const changed = row.dataset.amount === original;
+        row.dataset.amount = changed ? alternative : original;
+        row.cells[2].firstChild.textContent = symbol + row.dataset.amount;
+        button.textContent = changed ? restore : label;
+        showApproval();
+    };
+}
+bindAmount(goldToggle, gold, '301', '$', 'Restore Gold to $250');
+bindAmount(silverToggle, silver, '350', '€', 'Restore Silver to €400');
+showApproval();
 for (const element of document.querySelectorAll('.controls, .walkthrough [hidden]')) element.hidden = false;

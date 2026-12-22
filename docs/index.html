@@ -18,8 +18,9 @@
 <h1>What is <em>PrediQ?</em></h1>
 <p>PrediQ is an open-source UI query engine for Rust, Python and C#. It’s an XPath alternative for finding elements by their relationships, typed predicates and your own business rules.</p>
 </section>
-<section class="hero">
-<div><small>INTERACTIVE EXAMPLE &nbsp; / &nbsp; 0.3.0 PREVIEW</small>
+<section id="two-orders">
+<div class="hero">
+<div><small>EXAMPLE 01 &nbsp; / &nbsp; ORDER AMOUNT</small>
 <h2>Two Alex Smiths.<br><em>Which Refund?</em></h2>
 <p>Find the order above $200. PrediQ checks that exactly one row qualifies before it looks for the button.</p>
 <a class="cta" href="two-alex-smiths.html">Compare with XPath and Playwright →</a></div>
@@ -29,13 +30,13 @@
 <tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
 <div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
-</div></section>
-<section class="walkthrough">
+</div></div>
+<div class="walkthrough">
 <div class="hero">
-<div><small>01 &nbsp; / &nbsp; THE QUERY</small>
-<h2>Choose the<br><em>row first.</em></h2>
-<p>Only one Refund button remains. Does that mean you’ve found the right order?</p>
-<p>Change $40 to $300. Both orders now exceed $200. PrediQ stops at <code>within(order)</code> before it looks for Refund, even though there’s only one button.</p>
+<div><small>EXAMPLE 01 &nbsp; / &nbsp; VARIATION</small>
+<h3>Two Alex Smiths. <em>One Refund button.</em></h3>
+<p>Same orders, same $200 rule. This time the first row has no Refund button. If you raise $40 to $300, both orders qualify. Is it safe to pick the only button?</p>
+<p><strong>Choose the row first.</strong> <code>page.within(order)</code> requires exactly one matching order. Then <code>find(button("Refund"))</code> searches only inside that row. With two matches, PrediQ raises <code>AmbiguousMatch</code> before it even looks for a button.</p>
 <a class="cta" href="two-alex-smiths.html#comparison">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>One Refund button</span></div>
 <table aria-label="Orders with one Refund button"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
@@ -44,7 +45,7 @@
 <div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more">Change $40 to $300</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></div>
-<p>Step through the query below. Swap the columns to see how PrediQ follows the column names.</p>
+<p>Both tables share the same amounts and column order. Step through the one-button variation below.</p>
 <div class="steps" role="group" aria-label="Query step" hidden>
 <button data-step="customer">1. Find customer</button>
 <button data-step="amount">2. Apply amount &gt; $200</button>
@@ -65,8 +66,48 @@ refund = (
 )</code></pre>
 <output id="step-result" hidden></output></div></div>
 <p class="note">This JavaScript illustration follows the <a href="two-alex-smiths.html">Python example you can run locally</a>.</p>
+</div>
 </section>
-<section><small>02 &nbsp; / &nbsp; GET STARTED</small><h2>Bring your own business rules.</h2>
+<section id="approval">
+<div class="hero">
+<div><small>EXAMPLE 02 &nbsp; / &nbsp; BUSINESS RULES</small>
+<h2>Three Alex Smiths.<br><em>Which refund needs approval?</em></h2>
+<p>Now the rule depends on membership. Only pending orders above the customer’s limit need approval. Gold has a $300 limit, Silver $400 and Platinum $500.</p>
+<p>Initially, only Silver qualifies. At $1.10 per euro, €400 converts to $440. Gold’s $250 falls below its limit, and the policy skips the archived Platinum order.</p>
+<a class="cta" href="https://github.com/coava/PrediQ#approval-policy">Compare with XPath and Playwright →</a></div>
+<div class="panel"><div class="bar"><small>ORDERS</small><span>Manager approval</span></div>
+<table aria-label="Alex Smith orders by membership tier">
+<thead><tr><th>Customer</th><th>Tier</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody>
+<tr data-tier="Gold" data-status="pending" data-amount="250" data-currency="USD"><td>Alex Smith</td><td>Gold</td><td>$250<span>Pending</span></td><td><button disabled>Refund</button></td></tr>
+<tr data-tier="Silver" data-status="pending" data-amount="400" data-currency="EUR" class="chosen"><td>Alex Smith</td><td>Silver</td><td>€400<span>Pending</span></td><td><button disabled>Refund</button></td></tr>
+<tr data-tier="Platinum" data-status="archived" data-amount="80000" data-currency="JPY"><td>Alex Smith</td><td>Platinum</td><td>¥80,000<span>Archived</span></td><td><button disabled>Refund</button></td></tr>
+</tbody></table>
+<div class="controls" hidden><button id="gold">Raise Gold to $301</button><button id="silver">Lower Silver to €350</button></div>
+<output>Silver qualifies · $440 exceeds $400.</output>
+</div></div>
+<div class="split">
+<div><h3>Use your own approval policy.</h3>
+<p>Each row stores its amount, currency and tier as attributes. <code>reads()</code> supplies those fields to the lambda, which calls your Python function for each pending order.</p>
+<p>Try raising Gold to $301. Now two orders need approval. Lower Silver to €350 ($385) and only Gold qualifies. Restore Gold to $250 and neither qualifies.</p></div>
+<div class="panel"><div class="bar"><small>PYTHON</small><span>Approval policy · query excerpt</span></div>
+<pre><code>eligible = pending.reads(
+    attr(<em>"data-amount"</em>),
+    attr(<em>"data-currency"</em>),
+    attr(<em>"data-tier"</em>),
+).filter(
+    <b>lambda</b> f: requires_approval(
+        f[<em>"data-amount"</em>],
+        f[<em>"data-currency"</em>],
+        f[<em>"data-tier"</em>],
+    )
+)
+refund = page.within(eligible).find(
+    button(<em>"Refund"</em>)
+)</code></pre></div></div>
+<p class="note">This JavaScript illustration uses fixed example rates. <a href="https://github.com/coava/PrediQ#approval-policy">See the full Python policy and query.</a></p>
+</section>
+<section><small>GET STARTED</small><h2>Run your first query.</h2>
 <p>Use PrediQ standalone or keep your Selenium or Playwright session in Python and C#. Combine typed queries with local callbacks. Windows desktop automation is in preview.</p>
 <div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
 <script src="orders.js"></script></main>

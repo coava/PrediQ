@@ -56,12 +56,19 @@ article code{color:#b3ffea}
 .steps button{padding:10px 14px}
 .steps [aria-pressed=true]{background:var(--accent);color:#062822}
 .walkthrough .split{align-items:stretch;gap:18px;grid-template-columns:2fr 3fr}
-.walkthrough .hero{padding:0 0 32px}
+#two-orders,#approval{padding-top:0}
+.walkthrough{border-top:1px solid var(--border)}
+.walkthrough h3,#approval h3{font-size:clamp(28px,3vw,42px);line-height:1.12;letter-spacing:-.04em;margin:14px 0}
+#approval td span{display:block;color:var(--muted);font-size:13px}
+#approval td,#approval th{padding:14px 12px}
+#approval pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#approval b{color:#94caff}
+@media(max-width:560px){#approval td,#approval th{padding:10px 4px;font-size:12px}#approval td span{font-size:11px}#approval td button{padding:6px 4px}}
 .walkthrough .panel:not([hidden]){display:flex;flex-direction:column}
 .walkthrough pre{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
 .walkthrough b,#tree code{color:#94caff;font-weight:400}
 .walkthrough strong{color:#ffc484}
-.walkthrough .note{font-size:14px;margin-bottom:0}
+.note{font-size:14px;margin-bottom:0}
 .note a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 #tree{padding:16px 22px;font:14px/1.65 Consolas,monospace}
 #tree div div{margin-left:9px;border-left:1px solid #435572;padding-left:16px}
