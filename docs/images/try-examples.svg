@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="361" height="64" viewBox="0 0 361 64" role="img" aria-label="Try the interactive examples: coava.github.io/PrediQ">
-  <title>Try the interactive examples: coava.github.io/PrediQ</title>
-  <rect x="1" y="1" width="359" height="62" rx="10" fill="#111c2e" stroke="#65edc5" stroke-width="2"/>
-  <circle cx="38" cy="32" r="14" fill="#65edc5"/>
-  <path d="M33 24.5 L46 32 L33 39.5 Z" fill="#062822"/>
-  <text x="62" y="28" font-family="Consolas, 'Cascadia Mono', 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="700" letter-spacing="1" fill="#65edc5">TRY THE INTERACTIVE EXAMPLES</text>
-  <text x="62" y="49" font-family="Georgia, 'Times New Roman', serif" font-size="15" font-style="italic" fill="#f2f5fb">coava.github.io/PrediQ</text>
-</svg>

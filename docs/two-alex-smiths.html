@@ -13,7 +13,7 @@
 </head>
 <body>
 <header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
-<main><article><small>PYTHON &nbsp; / &nbsp; WINDOWS x64 · 0.3.0 DEVELOPER PREVIEW</small>
+<main><article><small>FULL EXPLANATION &nbsp; / &nbsp; PYTHON · WINDOWS x64 · 0.3.0 DEVELOPER PREVIEW</small>
 <h1>Two Alex Smiths. Which order gets the refund?</h1>
 <p>Both customers are called Alex Smith. Both rows end in a Refund button. The support agent can refund only the order above $200. On this screen, that’s the second row.</p>
 <img src="images/alex-amount-orders.png" alt="Two Alex Smith orders for $40 and $250. The $250 order qualifies.">
@@ -26,7 +26,7 @@
     and number(translate(normalize-space(td[3]), '$,', '')) &gt; 200
 ]//button[normalize-space(.)='Refund']</code></pre>
 <p>This works for the two rows above. Swap Email and Amount and the third cell becomes an email address. Its numeric conversion fails the comparison. A header-aware XPath can avoid the fixed position. To enforce order uniqueness, include <code>[.//button[normalize-space(.)='Refund']]</code> on the row, check the row count, then locate the button within it.</p>
-<p><strong>What if the $200 limit depends on the customer’s membership tier and the order’s currency?</strong> In <a href="approval.html">Three Alex Smiths. Which refund needs approval?</a>, all three orders have a Refund button. Browser XPath can compare amounts, but it can’t call your existing Python approval function. PrediQ calls it directly inside the query through a lambda.</p>
+<p><strong>What if the $200 limit depends on the customer’s membership tier and the order’s currency?</strong> In <a href="three-alex-smiths.html">Three Alex Smiths. Which refund needs approval?</a>, all three orders have a Refund button. Browser XPath can compare amounts, but it can’t call your existing Python approval function. PrediQ calls it directly inside the query through a lambda.</p>
 <img loading="lazy" src="images/alex-amount-dom.png" alt="Each Refund button shares a table row with the amount used for the comparison.">
 <h2>Playwright can do the arithmetic in Python</h2>
 <p>Given a synchronous Playwright page named <code>pw</code>, this version reads the headers and checks the number of matches explicitly. It assumes one settled table with unique headers and well-formed dollar values.</p>
@@ -115,7 +115,7 @@ with Chrome(headless=True) as browser:
 <p><strong>Leave just one button.</strong> Restore the original file, change $40 to $300 and remove only the first button, keeping its cell. Only order B qualifies. Restore the first button and both qualify, so <code>within</code> raises <code>AmbiguousMatch</code>.</p>
 <p><strong>Put the only button on the wrong order.</strong> Remove the first button and lower $250 to $150. The $300 order lacks Refund and the $150 order is below the threshold. Expect <code>NoMatch</code> at <code>within(order)</code>.</p>
 <p>Checking the row first makes the failure useful. It tells the support team that the rule needs another condition, such as an order number. Choosing the first button would hide that information.</p>
-<p><a href="./">Try the interactive illustration</a> · <a href="https://github.com/coava/PrediQ#approval-policy">Explore a multi-currency policy</a></p></article></main>
+<p><a href="./#two-orders">Try the interactive demo</a> · <a href="three-alex-smiths.html">Read the multi-currency approval explanation</a></p></article></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
 </html>
