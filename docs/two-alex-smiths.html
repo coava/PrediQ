@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Alex Smiths, one refund | XPath, Playwright and PrediQ</title>
+<meta name="description" content="Compare three ways to select a Refund button by order amount, then break the selectors with a column swap and duplicate orders.">
+<link rel="canonical" href="https://coava.github.io/PrediQ/two-alex-smiths.html">
+<meta property="og:title" content="Two Alex Smiths, one refund | XPath, Playwright and PrediQ">
+<meta property="og:description" content="Compare three ways to select a Refund button by order amount, then break the selectors with a column swap and duplicate orders.">
+<meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
+<link rel="stylesheet" href="prediq.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<main><article><small>FIELD NOTES &nbsp; / &nbsp; UI AUTOMATION</small>
+<h1>Two Alex Smiths. Which order gets the refund?</h1>
+<p>Both customers are called Alex Smith. Both rows end in a Refund button. The support agent can refund only the order above $200. On this screen, that’s the second row.</p>
+<img src="images/alex-amount-orders.png" alt="Two Alex Smith orders for $40 and $250. The $250 order qualifies.">
+<p>Now imagine the first order changes to $300, and its button disappears because another agent already started processing it. A selector that returns one button can still pass. The business rule now matches two orders. Should the test proceed?</p>
+<p>For this example, the answer is no. We’ll require one qualifying order, then one button inside it. Here’s how that changes the code.</p>
+<h2>XPath can compare numbers</h2>
+<p>The price is a string. XPath 1.0 can remove dollar signs and commas, convert the result to a number and compare it with 200.</p>
+<pre><code>//tr[
+    td[1]='Alex Smith'
+    and number(translate(normalize-space(td[3]), '$,', '')) &gt; 200
+]//button[normalize-space(.)='Refund']</code></pre>
+<p>This works for the two rows above. Swap Email and Amount and the third cell becomes an email address. Its numeric conversion fails the comparison. A header-aware XPath can avoid the fixed position. To enforce order uniqueness, evaluate the row expression first, check the result count, then locate the button relative to that row.</p>
+<img loading="lazy" src="images/alex-amount-dom.png" alt="Each Refund button shares a table row with the amount used for the comparison.">
+<h2>Playwright can do the arithmetic in Python</h2>
+<p>Given a synchronous Playwright page named <code>pw</code>, this version reads the headers and checks the number of matches explicitly. It assumes one settled table with unique headers and well-formed dollar values.</p>
+<pre><code>from decimal import Decimal
+
+table = pw.get_by_role("table")
+headers = table.get_by_role("columnheader").all_inner_texts()
+customer = headers.index("Customer")
+amount = headers.index("Amount")
+matches = []
+for order in table.locator("tbody > tr").all():
+    cells = order.get_by_role("cell")
+    if cells.nth(customer).inner_text() == "Alex Smith":
+        price = cells.nth(amount).inner_text()
+        if Decimal(price.removeprefix("$").replace(",", "")) &gt; 200:
+            matches.append(order)
+
+if len(matches) != 1:
+    raise ValueError(f"Expected one order, found {len(matches)}")
+refund = matches[0].get_by_role("button", name="Refund", exact=True)</code></pre>
+<p>Playwright can also run the XPath directly. If you own the application, exposing a stable order ID and a machine-readable amount in cents can simplify both approaches. When the table can reorder during the lookup, avoid holding a position-based locator across updates.</p>
+<h2>PrediQ puts the order check in the query</h2>
+<p>PrediQ’s Python helper maps the columns by header. The <code>within</code> step requires a unique row before the search for Refund starts.</p>
+<pre><code>from prediq import button, column, row
+
+order = row().has_columns(
+    column("Customer").text("Alex Smith"),
+    column("Amount").currency().gt(200),
+)
+refund = page.within(order).find(button("Refund"))</code></pre>
+<p>This convenience has a cost. The helper takes a full snapshot and expects a rectangular HTML table with one header row. It parses US dollar amounts. For other currencies, use an explicit conversion policy. The helper is specific to Python.</p>
+<h2>Try to break it</h2>
+<p>On Windows x64 with Chrome and Python 3.12+, install the <a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">0.3.0 wheel</a>. Save <a href="orders.html" download>orders.html</a> and the following program in the same directory. Run it from that directory. The buttons only change a local message and the page title.</p>
+<pre><code>from pathlib import Path
+from prediq import Chrome, button, column, row
+
+order = row().has_columns(
+    column("Customer").text("Alex Smith"),
+    column("Amount").currency().gt(200),
+)
+with Chrome(headless=True) as browser:
+    page = browser.navigate(Path("orders.html").resolve().as_uri())
+    refund = page.within(order).find(button("Refund"))
+    refund.click()
+    print(browser.title())  # Selected order B</code></pre>
+<p><strong>Move Amount.</strong> Exchange the second and third header cells and the corresponding cells in each row. The program still selects order B.</p>
+<p><strong>Remove the only qualifying order.</strong> Change $250 to exactly $200 in the original file. The strict comparison excludes it. Expect <code>NoMatch</code>.</p>
+<p><strong>Leave just one button.</strong> Restore the original file, change $40 to $300 and remove only the first button, keeping its cell. Both rows qualify. Expect <code>AmbiguousMatch</code> before any click.</p>
+<p>Checking the row first makes the failure useful. It tells the support team that the rule needs another condition, such as an order number. Choosing the first button would hide that information.</p>
+<p><a href="./">Try the interactive illustration</a> · <a href="https://github.com/coava/PrediQ#approval-policy">Explore a multi-currency policy</a></p></article></main>
+<footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
+</body>
+</html>
+

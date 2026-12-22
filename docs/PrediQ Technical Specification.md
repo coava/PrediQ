@@ -534,7 +534,23 @@ Search the current frame. An explicit root includes itself in the initial search
 
 Exclude detached nodes, hidden inputs, display-none subtrees, hidden or collapsed computed visibility and elements without a rendered box from visible results. Offscreen elements may match. Native enabled state follows HTML disabled semantics. Actionability remains the caller's responsibility.
 
-Later extensions may add named columns, typed currency and date parsers, application-defined properties, spatial predicates and computed accessible roles. Do not infer arbitrary properties such as price from raw HTML. Queries cover ordinary HTML in the selected frame. Section 3.2 defines the explicit steps into shadow roots and child frames.
+**Named columns and US dollars (Python 0.3.0).** `row().has_columns(...)` applies one or more conditions in order as a Python callback over a scoped full snapshot. All conditions must match. Host callback restrictions apply, including the exclusion from live Playwright locators. This helper adds no portable protocol operation.
+
+```python
+from prediq import button, column, row
+
+order = row().has_columns(
+    column("Customer").text("Alex Smith"),
+    column("Amount").currency().gt(200),
+)
+refund = page.within(order).find(button("Refund"))
+```
+
+Resolve each requested header by exact text in one `thead` row of `th` cells. Compare the corresponding cells of each direct `tbody` row. Reordering columns with their headers preserves the result. A missing header yields no match. Multiple header rows, duplicate requested names in the header, nonrectangular rows, non-`th` headers and unsupported spans raise `PredicateError` when evaluated.
+
+`text(value)` compares exact cell text. `currency().gt(amount)` parses a dollar sign followed by unsigned digits, optional thousands separators in groups of three and optional two-digit cents. Compare dollars using strict decimal greater-than. Accept an integer or finite `Decimal` threshold. Reject floats and invalid thresholds with `InvalidQuery`. A malformed price in an evaluated cell raises `PredicateError`. With a $200 threshold, $200 does not qualify. Two qualifying rows raise `AmbiguousMatch` at the `within` step even if only one contains a Refund button. See [Python conformance cases](../sdk/python/tests/test_columns.py).
+
+Later extensions may add portable named columns, other currencies, date parsers, application-defined properties, spatial predicates and computed accessible roles. Do not infer arbitrary properties such as price from raw HTML. Queries cover ordinary HTML in the selected frame. Section 3.2 defines the explicit steps into shadow roots and child frames.
 
 ### 3.1 Typed query vocabulary
 
@@ -612,7 +628,7 @@ Require Boolean predicate results. Raise PredicateError with the original cause 
 2. **Browser.** Build the native Rust CDP adapter and browser bundle. Deliver C# first through the Rust library, with expression lowering, generated builders and local delegates. Verify the customer example in both languages. Qualify Chrome and Edge separately. Retain optional WebDriver support. Python is the next binding, with typed builders and local callbacks. Keep the Python comparison in section 6.1 and qualify Playwright separately.
 3. **Windows.** Build prediq-windows over uiautomation-rs. Prove window scoping, batched reads and Invoke against a controlled native application. Map semantic operators such as `button(name)` to native property conditions.
 4. **macOS.** Build prediq-macos over AX. Prove permission handling, window scoping, batched reads and AXPress with an equivalent native fixture.
-5. **SDK rollout.** Follow C# and Python with TypeScript and Java builders. Ship only tested SDK/backend combinations. Add named columns, computed accessible roles and optional indexes based on measurements.
+5. **SDK rollout.** Follow C# and Python with TypeScript and Java builders. Ship only tested SDK/backend combinations. Evaluate extending Python's named columns to other SDKs, computed accessible roles and optional indexes based on measurements.
 6. **Future: lambda-to-hybrid conversion.** Consider it only when fallback telemetry shows frequent slow pure lambdas with convertible shapes. Start with derived pre-filters followed by a full recheck of the original lambda, so a conversion can lose speed but never correctness.
 
 ## 6. Acceptance and performance

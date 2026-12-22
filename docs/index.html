@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PrediQ | UI queries for Python, Rust and C#</title>
+<meta name="description" content="Find UI elements with typed queries, relationships and business rules. Try an interactive comparison with XPath and Playwright.">
+<link rel="canonical" href="https://coava.github.io/PrediQ/">
+<meta property="og:title" content="PrediQ | UI queries for Python, Rust and C#">
+<meta property="og:description" content="Find UI elements with typed queries, relationships and business rules. Try an interactive comparison with XPath and Playwright.">
+<meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
+<link rel="stylesheet" href="prediq.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<main><section class="hero">
+<div><small>UI QUERY ENGINE &nbsp; / &nbsp; 0.3.0 PREVIEW</small>
+<h1>Two Alex Smiths.<br><em>Which Refund?</em></h1>
+<p>Find the order above $200. PrediQ checks that exactly one row qualifies before it looks for the button.</p>
+<a class="cta" href="two-alex-smiths.html">Compare with XPath and Playwright →</a></div>
+<div class="panel"><div class="bar"><small>ORDERS</small><span>Interactive illustration</span></div>
+<table aria-label="Example orders"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody><tr><td>Alex Smith</td><td id="price">$40.00</td><td><span>Refund</span></td></tr>
+<tr><td>Alex Smith</td><td>$250.00</td><td><span>Refund</span></td></tr></tbody></table>
+<div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button></div>
+<output aria-live="polite">One qualifying row · $250.00</output>
+</div></section>
+<section class="split"><div><small>01 &nbsp; / &nbsp; THE QUERY</small><h2>Choose the row first.</h2>
+<p>Use column names so the query survives a layout change. Try raising the first amount to $300. Now both rows qualify, even if only one has a button.</p>
+<p>The demo illustrates the rule in JavaScript. The article includes a local fixture for the real Python SDK.</p></div>
+<div class="panel"><div class="bar"><small>PYTHON</small><span>Named columns · US dollars</span></div><pre><code>from prediq import button, column, row
+
+order = row().has_columns(
+    column(<em>"Customer"</em>).text(<em>"Alex Smith"</em>),
+    column(<em>"Amount"</em>).currency().gt(200),
+)
+refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></section>
+<section><small>02 &nbsp; / &nbsp; GET STARTED</small><h2>Bring your own business rules.</h2>
+<p>Use PrediQ standalone or keep your Selenium or Playwright session in Python and C#. Combine typed queries with local callbacks. Windows desktop automation is in preview.</p>
+<div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
+<script src="orders.js"></script></main>
+<footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
+</body>
+</html>

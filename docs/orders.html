@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders</title><meta name="robots" content="noindex">
+<style>body{background:#111c2e;color:#f2f5fb;font:16px system-ui;margin:4%}table{border-collapse:collapse}td,th{padding:1em;border-bottom:1px solid #46526a;text-align:left}button{padding:.6em;background:#65edc5;border:0;border-radius:5px}output{display:block;margin:1em}body{overflow:auto}</style></head>
+<body><table>
+<thead><tr><th>Customer</th><th>Email</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Alex Smith</td><td>north@example.test</td><td>$40.00</td><td><button id="A">Refund</button></td></tr>
+<tr><td>Alex Smith</td><td>south@example.test</td><td>$250.00</td><td><button id="B">Refund</button></td></tr>
+</tbody></table>
+<output>No order selected. This example only changes the page title and this message.</output>
+<script>
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{
+    document.querySelector('output').textContent=document.title='Selected order '+b.id;
+};
+</script></body></html>
