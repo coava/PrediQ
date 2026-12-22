@@ -62,11 +62,55 @@ order = candidates.any("descendants", button("Refund"))
 refund = page.within(order).find(button("Refund"))
 ```
 
-**The same query finds the $250 order after the columns move.** Change the $40 order to $300 and both orders qualify. With both buttons present, `within` raises `AmbiguousMatch` before the final button lookup.
+**The same query finds the $250 order after the columns move.** Change the $40 order to $300 and both orders qualify. With both buttons present, the lookup raises `AmbiguousMatch` at the `within` step, before the button search.
 
 #### What if only one Refund button remains?
 
-Remove the first button. At $300 and $250, both orders exceed $200, but only the $250 row contains Refund. The query selects that button. Lower $250 to $150 and neither row satisfies both conditions. `within(order)` raises `NoMatch` and the final `find()` never runs.
+Remove the first button. At $300 and $250, both orders exceed $200, but only the $250 row contains Refund. The query selects that button. Lower $250 to $150 and neither row satisfies both conditions. The lookup raises `NoMatch` at the `within(order)` step and the button search never runs.
+
+#### Prefer a lambda?
+
+The typed column checks select Alex Smith orders above $200. The lambda keeps only rows that contain an HTML button named Refund.
+
+```python
+from prediq import button, column, row
+
+order = row().has_columns(
+    column("Customer").text("Alex Smith"),
+    column("Amount").currency().gt(200),
+).filter(
+    lambda r: any(
+        e.tag == "button" and e.name == "Refund"
+        for e in r.descendants
+    )
+)
+
+refund = page.within(order).find(button("Refund"))
+```
+
+`column("Amount").currency().gt(200)` compares US dollars using decimal arithmetic. It accepts an integer or a finite `Decimal` threshold. Exactly $200 fails the strict comparison.
+
+#### Use lambdas for the entire query
+
+You can pass lambdas directly to `within()` and `find()`. Each `any()` asks whether at least one element passes its test. The same `is_refund` predicate checks that the row contains a Refund button and then selects it.
+
+```python
+from decimal import Decimal
+
+is_refund = lambda e: e.tag == "button" and e.name == "Refund"
+
+refund = page.within(
+    lambda r: r.tag == "tr"
+    and r.cells.any(lambda c: c.text == "Alex Smith")
+    and r.cells.any(
+        lambda c: c.text.startswith("$")
+        and Decimal(c.text[1:].replace(",", "")) > 200
+    )
+    and r.descendants.any(is_refund)
+).find(is_refund)
+```
+
+This example assumes one well-formed dollar price per row. It works when columns move because it checks the cell text. If shipping or tax also starts with `$`, use `column("Amount")` to specify which price to compare.
 
 This Python helper uses a full snapshot. It matches exact header text in a single `thead` row of `th` cells over a rectangular `tbody`. Missing headers yield no match. Duplicate requested headers, unsupported spans and invalid prices in evaluated cells raise `PredicateError`. Use US dollar strings such as `$250` or `$1,250.50` and an integer or `Decimal` threshold in dollars. For multiple currencies, see the three-order example below.
 

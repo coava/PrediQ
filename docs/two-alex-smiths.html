@@ -78,7 +78,7 @@ order = row().has_columns(
 
 refund = page.within(order).find(button("Refund"))</code></pre>
 <p>For each candidate, <code>r</code> is a read-only view of one row. <code>r.descendants</code> includes the cells and everything inside them. Python’s <code>any()</code> returns true as soon as it finds a matching HTML button. A button in a different row cannot satisfy this test.</p>
-<p><code>within(order)</code> requires exactly one row that passes all the specified conditions. It ignores unrelated cells, such as Email. Zero matches raise <code>NoMatch</code> and multiple matches raise <code>AmbiguousMatch</code>. In either case the final <code>find()</code> never runs.</p>
+<p><code>within(order)</code> requires exactly one row that passes all the specified conditions. It ignores unrelated cells, such as Email. Zero matches raise <code>NoMatch</code> and multiple matches raise <code>AmbiguousMatch</code>. In either case the button search never runs.</p>
 <h2>Use lambdas for the entire query</h2>
 <p>You can pass lambdas directly to <code>within()</code> and <code>find()</code>. Each <code>any()</code> asks whether at least one element passes its test. The same <code>is_refund</code> predicate checks that the row contains a Refund button and then selects it.</p>
 <pre><code>from decimal import Decimal

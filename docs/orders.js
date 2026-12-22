@@ -86,7 +86,7 @@ function render() {
             candidates.length ? 'Both orders exceed $200.' : 'Neither order exceeds $200.',
         presence: matches.length ? 'Only the $250 order exceeds $200 and contains Refund.' :
             candidates.length ? 'The $300 order has no Refund button.' : 'No rows passed the amount check.',
-        refund: stopped ? 'NoMatch · within(order) found no eligible row. The final find() never runs.' :
+        refund: stopped ? 'NoMatch · within(order) found no eligible row. The button search never runs.' :
             'One row qualifies. find() selects Refund in the $250 order.'
     }[step];
 }

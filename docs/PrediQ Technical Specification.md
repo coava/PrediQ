@@ -1,6 +1,6 @@
 # PrediQ — Query UI elements in your own language
 
-**Technical specification · Working draft 0.13 · Updated December 20, 2026 · Rust-first browser and desktop automation**
+**Technical specification · Working draft 0.13 · Updated December 22, 2026 · Rust-first browser and desktop automation**
 
 **Stop writing XPath. Start writing code.**
 
@@ -889,7 +889,7 @@ Maintain one repository with independently versioned packages. Keep Rust package
 
 Publish Rust through crates.io, Python through PyPI, .NET through NuGet, TypeScript through npm and Java through Maven Central as each package qualifies. Verify package names and publishing rights before advertising installation commands. Bundle the tested browser runtime with each browser-enabled release and record its version in the package manifest.
 
-Lead the README with locator migration (section 7.4), marked experimental and outside the release until its evaluation is published. Follow it with the customer demo, a runnable quick start for each released language and a tested support matrix. Show planned bindings separately. Provide a model-free benchmark guide and a separate training guide. A contributor should be able to reproduce the first two baselines without credentials or a GPU.
+Keep the README short. Lead with a brief introduction and concise examples of what the released packages do, and link to the project website and the repository guides for full comparisons. Follow with a runnable quick start for each released language and a tested support matrix. List locator migration (section 7.4) after the released features, marked experimental and outside the release until its evaluation is published. Show planned bindings separately. Provide a model-free benchmark guide and a separate training guide. A contributor should be able to reproduce the first two baselines without credentials or a GPU.
 
 Provide an SDK contributor kit with schemas, a prebuilt runtime, adapter and snapshot contracts, example requests and responses, shared fixtures and a guide to adding a binding. Start contributors with a level 1 implementation and the ambiguous customer test. A change to shared semantics must include updated conformance cases and a compatibility assessment for released SDKs.
 
