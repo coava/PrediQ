@@ -47,8 +47,10 @@ function render() {
             row.classList.toggle('chosen', row === selected);
         }
     }
+    const changedIndex = amounts.findIndex((amount, i) => amount !== original[i]);
     for (const button of amountButtons) {
         const i = Number(button.dataset.amountIndex);
+        button.disabled = changedIndex !== -1 && changedIndex !== i;
         button.textContent = amounts[i] === original[i]
             ? (i === 0 ? 'Change $40 to $300' : 'Lower $250 to $150')
             : 'Restore $' + original[i];

@@ -9,7 +9,7 @@
 <meta property="og:title" content="PrediQ | UI queries for Python, Rust and C#">
 <meta property="og:description" content="PrediQ is an XPath alternative for UI automation in Python, Rust and C#. Compare typed queries and business rules with XPath and Playwright.">
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
-<link rel="stylesheet" href="prediq.css?layout=orders-grid">
+<link rel="stylesheet" href="prediq.css?layout=amount-controls">
 </head>
 <body>
 <header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
@@ -23,8 +23,9 @@
 <div class="hero">
 <div><small>EXAMPLE 01 &nbsp; / &nbsp; ORDER AMOUNT · PYTHON</small>
 <h2>Two Alex Smiths.<br><em>Which Refund?</em></h2>
-<p>Find an Alex Smith order above $200 that contains a Refund button. <code>within(order)</code> requires exactly one row meeting all three conditions. Then <code>find()</code> returns its button.</p>
-<p>Try lowering $250 to $150. Neither order qualifies, so PrediQ raises <code>NoMatch</code> before the final <code>find()</code> runs.</p>
+<p>Find an Alex Smith order above $200 that contains a Refund button. Only the $250 order qualifies.</p>
+<p>Try changing <strong>$40 to $300</strong>. Both orders now qualify, so PrediQ reports <code>AmbiguousMatch</code> instead of picking one.</p>
+<p>Restore $40, then try lowering <strong>$250 to $150</strong>. Neither order qualifies, so PrediQ reports <code>NoMatch</code>.</p>
 <p class="note">Python only in 0.3.0 · <code>column("Amount").currency().gt(200)</code> compares US dollar amounts as decimals. Exactly $200 does not qualify.</p>
 <a class="cta" href="two-alex-smiths.html">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>Interactive illustration</span></div>
@@ -39,8 +40,8 @@
 <div><small>EXAMPLE 01 &nbsp; / &nbsp; VARIATION</small>
 <h3>One Refund button. <em>Which order qualifies?</em></h3>
 <p>Same two Alex Smiths, but the first order has no Refund button. A search for “Refund” alone always returns the second order’s button, regardless of the amounts.</p>
-<p>Set the amounts to $300 and $250. Both exceed $200, but only the $250 order contains Refund. <strong>Only that order qualifies.</strong></p>
-<p>Now lower $250 to $150. The $300 row lacks a button and the $150 row falls below the threshold. No single row passes both checks, so <code>within(order)</code> raises <code>NoMatch</code>.</p>
+<p>Try changing <strong>$40 to $300</strong>. Both orders exceed $200, but only the $250 order has a Refund button. It still qualifies on its own.</p>
+<p>Restore $40, then try lowering <strong>$250 to $150</strong>. The only Refund button belongs to an order below $200, so PrediQ reports <code>NoMatch</code>.</p>
 <a class="cta" href="two-alex-smiths.html#comparison">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>One Refund button</span></div>
 <table aria-label="Orders with one Refund button"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
@@ -155,7 +156,7 @@ refund = (
 <pre><code>python -m pip install https://raw.githubusercontent.com/coava/PrediQ/main/packages/python/0.3.0/prediq-0.3.0-py3-none-win_amd64.whl</code></pre></div>
 <p class="note"><a href="two-alex-smiths.html#run">Run the two-order example in Chrome →</a></p>
 <div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
-<script src="orders.js?controls=amounts"></script></main>
+<script src="orders.js?controls=exclusive"></script></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
 </html>
