@@ -11,10 +11,11 @@
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
 <link rel="stylesheet" href="prediq.css">
 </head>
-<body>
-<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<body class="reading">
+<header><nav><a class="brand" href="index.html"><span>⌖</span> PrediQ</a><a href="index.html#two-orders">Interactive demo</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
 <main><article><small>FULL EXPLANATION &nbsp; / &nbsp; PYTHON · WINDOWS x64 · 0.3.0 DEVELOPER PREVIEW</small>
 <h1>Two Alex Smiths. Which order gets the refund?</h1>
+<a class="cta demo" href="index.html#two-orders">▶ Try the interactive demo</a>
 <p>Both customers are called Alex Smith. Both rows end in a Refund button. The support agent can refund only the order above $200. On this screen, that’s the second row.</p>
 <img src="images/alex-amount-orders.png" alt="Two Alex Smith orders for $40 and $250. The $250 order qualifies.">
 <p>Now raise the first order to $300 and remove its Refund button. Both amounts exceed $200, but only the $250 order has a Refund button. That’s the only order we can refund.</p>
@@ -115,7 +116,7 @@ with Chrome(headless=True) as browser:
 <p><strong>Leave just one button.</strong> Restore the original file, change $40 to $300 and remove only the first button, keeping its cell. Only order B qualifies. Restore the first button and both qualify, so <code>within</code> raises <code>AmbiguousMatch</code>.</p>
 <p><strong>Put the only button on the wrong order.</strong> Remove the first button and lower $250 to $150. The $300 order lacks Refund and the $150 order is below the threshold. Expect <code>NoMatch</code> at <code>within(order)</code>.</p>
 <p>Checking the row first makes the failure useful. It tells the support team that the rule needs another condition, such as an order number. Choosing the first button would hide that information.</p>
-<p><a href="./#two-orders">Try the interactive demo</a> · <a href="three-alex-smiths.html">Read the multi-currency approval explanation</a></p></article></main>
+<p><a href="index.html#two-orders">Try the interactive demo</a> · <a href="three-alex-smiths.html">Read the multi-currency approval explanation</a></p></article></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
 </html>

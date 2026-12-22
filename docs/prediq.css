@@ -103,3 +103,16 @@ article code{color:#b3ffea}
   #two-orders .controls button:first-child{grid-column:1/-1;min-height:40px}
 }
 #presence{display:inline;box-decoration-break:clone}
+/* Full explanation pages: dark indigo reading theme, distinct from the navy interactive demo */
+body.reading{--ink:#ece8f6;--muted:#b9b2cf;--accent:#f4c27a;--border:#2e2a4a;--panel:#0e0c1d;background:radial-gradient(ellipse 70% 540px at 80% 120px,#2a1f4a80,transparent),#15122a;color:var(--ink)}
+.reading article{font-family:Georgia,'Times New Roman',serif}
+.reading article h1,.reading article h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#f7f4fd}
+.reading article p{color:#d6d0e6;font-size:19px;line-height:1.7}
+.reading article a{color:var(--accent)}
+.reading article code{color:#ffd9a0;background:#241f3d;padding:1px 5px;border-radius:4px;font-size:.88em}
+.reading article pre{background:var(--panel);border-color:var(--border)}
+.reading article pre code{color:#e4def5;background:none;padding:0;font-size:inherit}
+.reading article strong{color:#f7f4fd}
+.reading article img{box-shadow:0 14px 40px #00000066}
+.reading .cta.demo{background:#65edc5;color:#062822;font-family:Consolas,monospace;letter-spacing:.04em;margin:4px 0 22px;text-decoration:none}
+.reading .cta.demo:hover{background:#b3ffea}

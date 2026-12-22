@@ -9,10 +9,11 @@
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-approval-orders.png">
 <link rel="stylesheet" href="prediq.css">
 </head>
-<body>
-<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Two Alex Smiths</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<body class="reading">
+<header><nav><a class="brand" href="index.html"><span>⌖</span> PrediQ</a><a href="index.html#approval">Interactive demo</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
 <main><article><small>FULL EXPLANATION &nbsp; / &nbsp; PYTHON · WINDOWS x64 · 0.3.0 DEVELOPER PREVIEW</small>
 <h1>Three Alex Smiths. <em>Which refund needs approval?</em></h1>
+<a class="cta demo" href="index.html#approval">▶ Try the interactive demo</a>
 <p>The biggest number on the screen is 80,000. That order is archived. Of the two pending orders, only Silver needs approval. At the example exchange rate, €400 is $440, above Silver’s $400 limit. Gold’s $250 is below its $300 limit.</p>
 <img src="images/alex-approval-orders.png" alt="Gold and Silver orders are pending. The Silver order and its Refund button are highlighted. Platinum is archived.">
 <h2>One policy for all three approaches</h2>
@@ -75,7 +76,7 @@ refund = prediq(driver).within(eligible).find(button("Refund"))</code></pre>
 <p><strong>Raise Gold to $301.</strong> Gold and Silver both qualify, so PrediQ raises <code>AmbiguousMatch</code>.</p>
 <p><strong>Lower Silver to €350.</strong> At $385, Silver falls below its $400 limit. Neither pending order qualifies, so PrediQ raises <code>NoMatch</code>.</p>
 <p><strong>Remove Silver’s Refund button.</strong> Silver still exceeds its limit, but its row no longer contains Refund. PrediQ raises <code>NoMatch</code> before the final button lookup.</p>
-<p><a href="./#approval">Try the interactive demo</a> · <a href="https://github.com/coava/PrediQ/blob/main/examples/python/interop.py">Run the Selenium and Playwright example ↗</a></p>
+<p><a href="index.html#approval">Try the interactive demo</a> · <a href="https://github.com/coava/PrediQ/blob/main/examples/python/interop.py">Run the Selenium and Playwright example ↗</a></p>
 </article></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
