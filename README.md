@@ -4,7 +4,7 @@
 
 **PrediQ** = **Predi**cate + **Q**uery. Describe what you want. Let PrediQ find it. The **Q** also nods to the Latin verb *quaerō*, meaning "I seek."
 
-PrediQ is a standalone UI query engine for **Rust, Python and C#**. You can also use it in existing Selenium and Playwright sessions with Python or C#. Navigate parents, children, ancestors, descendants, siblings, rows and cells, and combine typed queries with lambdas, reusable functions and third-party libraries.
+PrediQ is a standalone UI query engine for **Rust, Python and C#**. You can also use it in existing Selenium and Playwright sessions with Python or C#, and on Windows desktop apps through Windows UI Automation (macOS planned). Navigate parents, children, ancestors, descendants, siblings, rows and cells, and combine typed queries with lambdas, reusable functions and third-party libraries.
 
 PrediQ handles element discovery, filtering, scope resolution and ambiguity detection. Inspect query execution with `explain()` and verify portable queries against saved DOM snapshots without opening a browser.
 
