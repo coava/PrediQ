@@ -56,6 +56,7 @@ article code{color:#b3ffea}
 .steps button{padding:10px 14px}
 .steps [aria-pressed=true]{background:var(--accent);color:#062822}
 .walkthrough .split{align-items:stretch;gap:18px;grid-template-columns:2fr 3fr}
+.walkthrough .hero{padding:0 0 32px}
 .walkthrough .panel:not([hidden]){display:flex;flex-direction:column}
 .walkthrough pre{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
 .walkthrough b,#tree code{color:#94caff;font-weight:400}

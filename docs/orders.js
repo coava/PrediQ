@@ -1,7 +1,5 @@
-const table = document.querySelector('.hero table');
+const table = document.querySelector('.walkthrough table');
 const price = document.querySelector('#price');
-const result = document.querySelector('.hero output');
-const more = document.querySelector('#more');
 const steps = document.querySelectorAll('[data-step]');
 const tree = document.querySelector('#tree');
 const explanation = document.querySelector('#step-result');
@@ -17,6 +15,7 @@ function node(parent, tag, value = '') {
 }
 
 function render() {
+    document.querySelector('#query-price').textContent = price.textContent;
     const headers = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
     const rows = Array.from(table.tBodies[0].rows);
     // The illustration has two fixed prices and a toggle, all in US dollars.
@@ -27,9 +26,15 @@ function render() {
     const stopped = both && step === 'refund';
     const active = stopped ? 'scope' : step;
 
-    result.classList.toggle('error', both);
-    result.textContent = both ? 'AmbiguousMatch · 2 rows above $200. Lookup stopped.' : 'One qualifying row · $250.00';
-    more.textContent = both ? 'Restore $40' : 'Change $40 to $300';
+    for (const panel of document.querySelectorAll('.hero .panel')) {
+        const result = panel.querySelector('output');
+        result.classList.toggle('error', both);
+        result.textContent = both ? 'AmbiguousMatch · 2 rows above $200. Lookup stopped.' : 'One qualifying row · $250.00';
+        panel.querySelector('.controls button:last-child').textContent = both ? 'Restore $40' : 'Change $40 to $300';
+        for (const row of panel.querySelectorAll('tbody tr')) {
+            row.classList.toggle('chosen', !both && row.sectionRowIndex === matches[0].sectionRowIndex);
+        }
+    }
     for (const button of steps) button.setAttribute('aria-pressed', button.dataset.step === step);
     for (const part of document.querySelectorAll('.walkthrough pre span')) {
         part.classList.toggle('highlight', part.id === active);
@@ -40,13 +45,12 @@ function render() {
     const body = node(tree, 'tbody');
     for (const row of rows) {
         const qualifies = matches.includes(row);
-        row.classList.toggle('chosen', qualifies && !both);
         const branch = node(body, 'tr');
         const candidate = step === 'customer' || qualifies;
         branch.classList.toggle('candidate', candidate);
         branch.classList.toggle('warning', stopped);
         for (const cell of row.cells) {
-            const action = headers[cell.cellIndex] === 'Action';
+            const action = cell.querySelector('button');
             const leaf = node(branch, 'td', action ? '' : cell.textContent);
             const target = action ? node(leaf, 'button', cell.textContent) : leaf;
             if (candidate && !stopped && headers[cell.cellIndex] ===
@@ -69,12 +73,12 @@ for (const button of steps) {
         render();
     };
 }
-more.onclick = () => {
+document.querySelector('#more').onclick = document.querySelector('#query-more').onclick = () => {
     price.textContent = price.textContent === '$40.00' ? '$300.00' : '$40.00';
     render();
 };
-document.querySelector('#swap').onclick = () => {
-    for (const row of table.rows) row.prepend(row.cells[1]);
+document.querySelector('#swap').onclick = document.querySelector('#query-swap').onclick = () => {
+    for (const row of document.querySelectorAll('.hero tr')) row.prepend(row.cells[1]);
     render();
 };
 render();

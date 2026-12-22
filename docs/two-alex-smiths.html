@@ -19,7 +19,7 @@
 <img src="images/alex-amount-orders.png" alt="Two Alex Smith orders for $40 and $250. The $250 order qualifies.">
 <p>Now imagine the first order changes to $300, and its button disappears because another agent already started processing it. A selector that returns one button can still pass. The business rule now matches two orders. Should the test proceed?</p>
 <p>For this example, the answer is no. We’ll require one qualifying order, then one button inside it. Here’s how that changes the code.</p>
-<h2>XPath can compare numbers</h2>
+<h2 id="comparison">XPath can compare numbers</h2>
 <p>The price is a string. XPath 1.0 can remove dollar signs and commas, convert the result to a number and compare it with 200.</p>
 <pre><code>//tr[
     td[1]='Alex Smith'

@@ -30,8 +30,21 @@
 <div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></section>
-<section class="walkthrough"><small>01 &nbsp; / &nbsp; THE QUERY</small><h2>Choose the row first.</h2>
-<p>Follow the same two orders through the query. Swap the columns above and the query still works by name. Raise $40 to $300 and both rows qualify.</p>
+<section class="walkthrough">
+<div class="hero">
+<div><small>01 &nbsp; / &nbsp; THE QUERY</small>
+<h2>Choose the<br><em>row first.</em></h2>
+<p>Only one Refund button remains. Does that mean you’ve found the right order?</p>
+<p>Change $40 to $300. Both orders now exceed $200. PrediQ stops at <code>within(order)</code> before it looks for Refund, even though there’s only one button.</p>
+<a class="cta" href="two-alex-smiths.html#comparison">Compare with XPath and Playwright →</a></div>
+<div class="panel"><div class="bar"><small>ORDERS</small><span>One Refund button</span></div>
+<table aria-label="Orders with one Refund button"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
+<tbody><tr><td>Alex Smith</td><td id="query-price">$40.00</td><td>—</td></tr>
+<tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
+<div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more">Change $40 to $300</button></div>
+<output aria-live="polite">One qualifying row · $250.00</output>
+</div></div>
+<p>Step through the query below. Swap the columns to see how PrediQ follows the column names.</p>
 <div class="steps" role="group" aria-label="Query step" hidden>
 <button data-step="customer">1. Find customer</button>
 <button data-step="amount">2. Apply amount &gt; $200</button>
