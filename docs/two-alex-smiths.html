@@ -96,6 +96,27 @@ refund = page.within(
     and r.descendants.any(is_refund)
 ).find(is_refund)</code></pre>
 <p>This example assumes one well-formed dollar price per row. It works when columns move because it checks the cell text. If shipping or tax also starts with <code>$</code>, use <code>column("Amount")</code> to specify which price to compare.</p>
+<h2>Or write a named function</h2>
+<p>Any function that takes an element and returns <code>True</code> or <code>False</code> works, not only a lambda. A named function can use a <code>for</code> loop, is easier to debug, and you can unit-test and reuse it. Keep it free of side effects, because PrediQ may call it more than once.</p>
+<pre><code>from decimal import Decimal
+
+def is_refund(e):
+    return e.tag == "button" and e.name == "Refund"
+
+def eligible_order(r):
+    """Alex Smith row with a dollar price above $200 and a Refund button."""
+    if r.tag != "tr":
+        return False
+    name_ok = price_ok = False
+    for c in r.cells:
+        if c.text == "Alex Smith":
+            name_ok = True
+        elif c.text.startswith("$") and Decimal(c.text[1:].replace(",", "")) &gt; 200:
+            price_ok = True
+    return name_ok and price_ok and r.descendants.any(is_refund)
+
+refund = page.within(eligible_order).find(is_refund)</code></pre>
+<p>Why check each cell instead of <code>r.text</code>? A row’s text joins all of its cells, such as <code>Alex Smith south@example.test $250.00 Refund</code>. So <code>r.text == "Alex Smith"</code> never matches, and a substring test can’t tell which part is the price.</p>
 <h2>Try to break it</h2>
 <p>On Windows x64 with Chrome and Python 3.12+, install the <a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">0.3.0 wheel</a>. Save <a href="orders.html" download>orders.html</a> and the following program in the same directory. Run it from that directory. The buttons only change a local message and the page title.</p>
 <pre><code>from pathlib import Path

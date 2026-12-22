@@ -39,9 +39,10 @@ Try one change at a time and restore it before the next. Raise $40 to $300 and b
 
 The column helper is Python-only in 0.3.0. It reads US dollar text such as `$1,250.50`. A differently formatted price in a cell it evaluates raises `PredicateError`. [Column helper limits](docs/query-reference.md#named-columns-and-us-dollar-amounts)
 
-[![Interactive demo: Two Alex Smiths](docs/images/demo.svg)](https://coava.github.io/PrediQ/#two-orders) &nbsp; [Full explanation: XPath, Playwright and PrediQ →](https://coava.github.io/PrediQ/two-alex-smiths.html)
+[![Try the interactive demo: Two Alex Smiths](docs/images/demo-two-orders.svg)](https://coava.github.io/PrediQ/#two-orders)<br>
+[Full explanation: XPath, Playwright and PrediQ →](https://coava.github.io/PrediQ/two-alex-smiths.html)
 
-Prefer lambdas? See [two lambda versions of this query](docs/locator-comparison.md#prefer-a-lambda).
+Prefer lambdas or a plain Python function? See [three more versions of this query](docs/locator-comparison.md#prefer-a-lambda).
 
 <a id="approval-policy"></a>
 
@@ -82,7 +83,8 @@ refund = page.within(eligible).find(button("Refund"))
 
 Silver qualifies: €400 is $440, above its $400 limit. Try one change at a time and restore it before the next. Raise Gold to $301 and PrediQ raises `AmbiguousMatch`. Lower Silver to €350 ($385) and it raises `NoMatch`.
 
-[![Interactive demo: Three Alex Smiths](docs/images/demo.svg)](https://coava.github.io/PrediQ/#approval) &nbsp; [Full explanation: XPath, Playwright and PrediQ →](https://coava.github.io/PrediQ/three-alex-smiths.html)
+[![Try the interactive demo: Three Alex Smiths](docs/images/demo-approval.svg)](https://coava.github.io/PrediQ/#approval)<br>
+[Full explanation: XPath, Playwright and PrediQ →](https://coava.github.io/PrediQ/three-alex-smiths.html)
 
 ### Look inside web components and iframes
 

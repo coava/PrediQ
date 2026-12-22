@@ -112,6 +112,33 @@ refund = page.within(
 
 This example assumes one well-formed dollar price per row. It works when columns move because it checks the cell text. If shipping or tax also starts with `$`, use `column("Amount")` to specify which price to compare.
 
+#### Or write a named function
+
+Any function that takes an element and returns `True` or `False` works, not only a lambda. A named function can use a `for` loop, is easier to debug, and you can unit-test and reuse it. Keep it free of side effects, because PrediQ may call it more than once.
+
+```python
+from decimal import Decimal
+
+def is_refund(e):
+    return e.tag == "button" and e.name == "Refund"
+
+def eligible_order(r):
+    """Alex Smith row with a dollar price above $200 and a Refund button."""
+    if r.tag != "tr":
+        return False
+    name_ok = price_ok = False
+    for c in r.cells:
+        if c.text == "Alex Smith":
+            name_ok = True
+        elif c.text.startswith("$") and Decimal(c.text[1:].replace(",", "")) > 200:
+            price_ok = True
+    return name_ok and price_ok and r.descendants.any(is_refund)
+
+refund = page.within(eligible_order).find(is_refund)
+```
+
+Why check each cell instead of `r.text`? A row's text joins all of its cells, such as `Alex Smith south@example.test $250.00 Refund`. So `r.text == "Alex Smith"` never matches, and a substring test can't tell which part is the price.
+
 This Python helper uses a full snapshot. It matches exact header text in a single `thead` row of `th` cells over a rectangular `tbody`. Missing headers yield no match. Duplicate requested headers, unsupported spans and invalid prices in evaluated cells raise `PredicateError`. Use US dollar strings such as `$250` or `$1,250.50` and an integer or `Decimal` threshold in dollars. For multiple currencies, see the three-order example below.
 
 ### After the refund, one button remains

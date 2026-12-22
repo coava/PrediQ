@@ -106,6 +106,26 @@ refund = page.within(
     )
     and r.descendants.any(is_refund)
 ).find(is_refund)</code></pre></div></div>
+<div class="alternative split"><div><h3>Or write a named function</h3>
+<p>Any function that takes an element and returns <code>True</code> or <code>False</code> works, not only a lambda. Use a <code>for</code> loop, debug it like any other code, and reuse or unit-test it. Keep it free of side effects, because PrediQ may call it more than once.</p>
+<p>Check each cell rather than <code>r.text</code>. A row’s text joins all of its cells, such as <code>Alex Smith $250.00 Refund</code>, so it can’t equal <code>"Alex Smith"</code>.</p></div>
+<div class="panel"><pre><code>from decimal import Decimal
+
+<b>def</b> is_refund(e):
+    <b>return</b> e.tag == "button" and e.name == "Refund"
+
+<b>def</b> eligible_order(r):
+    <b>if</b> r.tag != "tr":
+        <b>return</b> False
+    name_ok = price_ok = False
+    <b>for</b> c <b>in</b> r.cells:
+        <b>if</b> c.text == "Alex Smith":
+            name_ok = True
+        <b>elif</b> c.text.startswith("$") and Decimal(c.text[1:].replace(",", "")) &gt; <strong>200</strong>:
+            price_ok = True
+    <b>return</b> name_ok and price_ok and r.descendants.any(is_refund)
+
+refund = page.within(eligible_order).find(is_refund)</code></pre></div></div>
 <p class="note">This JavaScript illustration follows the <a href="two-alex-smiths.html">Python example you can run locally</a>.</p>
 </div>
 </section>
