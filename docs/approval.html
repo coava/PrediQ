@@ -25,9 +25,11 @@ limits = {"Gold": 300, "Silver": 400, "Platinum": 500}
 def requires_approval(amount, currency, tier):
     return Decimal(amount) * rates[currency] &gt; limits[tier]</code></pre>
 <h2>XPath narrows the candidates</h2>
-<p>On the <a href="https://github.com/coava/PrediQ/blob/main/conformance/approval.html">sample table</a>, this expression selects the pending Alex Smith orders that contain Refund. Browser XPath cannot call the Python function. Read each row’s attributes in your test to apply the policy.</p>
+<p>On the <a href="https://github.com/coava/PrediQ/blob/main/conformance/approval.html">sample table</a>, this expression selects both Gold and Silver. Both orders are pending, belong to Alex Smith and have a Refund button.</p>
 <pre><code>//tr[@data-status='pending' and td[normalize-space(.)='Alex Smith']
      and .//button[normalize-space(.)='Refund']]</code></pre>
+<p><strong>Browser XPath cannot call your existing Python function <code>requires_approval()</code>.</strong> You can duplicate the exchange rates and membership limits in XPath, or read each candidate row’s attributes and apply the policy separately in Python.</p>
+<p><strong>PrediQ lets you call <code>requires_approval()</code> directly inside the query through a lambda.</strong> When the policy changes, you update it in one place.</p>
 <img loading="lazy" src="images/alex-approval-dom.png" alt="Each row exposes status, amount, currency and tier as data attributes.">
 <h2>Playwright checks the rows in Python</h2>
 <p>Given a synchronous Playwright page named <code>pw</code> and a settled table, collect the qualifying rows and check the count before looking for Refund.</p>

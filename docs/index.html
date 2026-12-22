@@ -76,14 +76,36 @@ refund = (
 <output id="step-result" hidden></output></div></div>
 <div class="alternative split"><div><h3>Check each row with a lambda</h3>
 <p>A Python lambda is a small function written inline. Here, <code>filter()</code> passes each candidate row to <code>lambda r</code> as a read-only view. <code>any()</code> returns true if a button named Refund appears anywhere inside that row, even nested inside a cell.</p>
-<p>This replaces the <code>candidates.any(...)</code> line above. <code>within(order)</code> requires exactly one row to pass the complete rule. It checks only the conditions you specify. Then <code>find()</code> searches inside that row alone.</p></div>
-<div class="panel"><pre><code>order = candidates.filter(
+<p>The typed column checks select Alex Smith orders above $200. <code>within(order)</code> requires exactly one of those rows to pass the lambda’s button check. Then <code>find()</code> searches only that row.</p></div>
+<div class="panel"><pre><code><b>from</b> prediq <b>import</b> button, column, row
+
+order = row().has_columns(
+    column(<em>"Customer"</em>).text(<em>"Alex Smith"</em>),
+    column(<em>"Amount"</em>).currency().gt(<strong>200</strong>),
+).filter(
     <b>lambda</b> r: any(
         e.tag == <em>"button"</em> and e.name == <em>"Refund"</em>
         for e in r.descendants
     )
 )
+
 refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></div>
+<div class="alternative split"><div><h3>Use lambdas for the entire query</h3>
+<p>You can pass lambdas directly to <code>within()</code> and <code>find()</code>. Each <code>any()</code> asks whether at least one element passes its test. The same <code>is_refund</code> predicate checks that the row contains a Refund button and then selects it.</p>
+<p>This example assumes one well-formed dollar price per row. It works when columns move because it checks the cell text. If shipping or tax also starts with <code>$</code>, use <code>column("Amount")</code> to specify which price to compare.</p></div>
+<div class="panel"><pre><code>from decimal import Decimal
+
+is_refund = <b>lambda</b> e: e.tag == "button" and e.name == "Refund"
+
+refund = page.within(
+    <b>lambda</b> r: r.tag == "tr"
+    and r.cells.any(<b>lambda</b> c: c.text == "Alex Smith")
+    and r.cells.any(
+        <b>lambda</b> c: c.text.startswith("$")
+        and Decimal(c.text[1:].replace(",", "")) &gt; <strong>200</strong>
+    )
+    and r.descendants.any(is_refund)
+).find(is_refund)</code></pre></div></div>
 <p class="note">This JavaScript illustration follows the <a href="two-alex-smiths.html">Python example you can run locally</a>.</p>
 </div>
 </section>
