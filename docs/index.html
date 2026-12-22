@@ -9,7 +9,7 @@
 <meta property="og:title" content="PrediQ | UI queries for Python, Rust and C#">
 <meta property="og:description" content="PrediQ is an XPath alternative for UI automation in Python, Rust and C#. Compare typed queries and business rules with XPath and Playwright.">
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
-<link rel="stylesheet" href="prediq.css?layout=amount-controls">
+<link rel="stylesheet" href="prediq.css?layout=approval-controls">
 </head>
 <body>
 <header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
@@ -102,14 +102,14 @@ refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></
 <tr data-tier="Silver" data-status="pending" data-amount="400" data-currency="EUR" class="chosen"><td>Alex Smith</td><td>Silver</td><td>€400<span>Pending</span></td><td><button disabled>Refund</button></td></tr>
 <tr data-tier="Platinum" data-status="archived" data-amount="80000" data-currency="JPY"><td>Alex Smith</td><td>Platinum</td><td>¥80,000<span>Archived</span></td><td><button disabled>Refund</button></td></tr>
 </tbody></table>
-<div class="controls" hidden><button id="gold">Raise Gold to $301</button><button id="silver">Lower Silver to €350</button><button id="gold-action">Remove Gold’s Refund button</button></div>
+<div class="controls" hidden><button id="gold">Raise Gold to $301</button><button id="silver">Lower Silver to €350</button><button id="silver-action">Remove Silver’s Refund button</button></div>
 <output>Silver qualifies · $440 exceeds $400.</output>
 </div></div>
 <div class="split">
 <div><h3>Use your own approval policy.</h3>
 <p>Here the lambda calls your existing <code>requires_approval</code> function. <code>reads()</code> gives <code>lambda f</code> just three fields from each pending Alex Smith row with a Refund button. The lambda keeps the row when the converted amount exceeds the tier limit.</p>
 <p>For Silver, <code>f</code> supplies 400, EUR and Silver. The policy returns true because $440 exceeds $400. <code>within(eligible)</code> requires one surviving row before the final lookup.</p>
-<p>Raise Gold to $301. With both buttons present, two orders qualify. Remove Gold’s Refund button and only Silver qualifies. Lower Silver to €350 ($385) and neither qualifies.</p></div>
+<p>Try one change at a time, then restore it. Raising Gold to $301 makes both orders qualify. Lowering Silver to €350 ($385) leaves neither above its limit. Removing Silver’s Refund button keeps its value at $440, but the row no longer qualifies.</p></div>
 <div class="panel"><div class="bar"><small>PYTHON</small><span>Approval policy · query excerpt</span></div>
 <pre><code>pending = (
     row().has_cell(cell().text(<em>"Alex Smith"</em>))
@@ -156,7 +156,7 @@ refund = (
 <pre><code>python -m pip install https://raw.githubusercontent.com/coava/PrediQ/main/packages/python/0.3.0/prediq-0.3.0-py3-none-win_amd64.whl</code></pre></div>
 <p class="note"><a href="two-alex-smiths.html#run">Run the two-order example in Chrome →</a></p>
 <div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
-<script src="orders.js?controls=exclusive"></script></main>
+<script src="orders.js?controls=approval-exclusive"></script></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
 </html>

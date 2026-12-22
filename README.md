@@ -165,7 +165,7 @@ eligible = pending.reads(*fields).filter(
 refund = page.within(eligible).find(button("Refund"))
 ```
 
-Raise Gold to $301 with both buttons present and both pending orders qualify. PrediQ raises `AmbiguousMatch` at the row step. If neither qualifies, it raises `NoMatch`. Remove Gold’s Refund button while Gold is $301 and Silver is €400. Only Silver qualifies. The descendant check runs before the row count is checked.
+Try one change at a time and restore it before the next test. Raise Gold to $301 and both pending orders qualify, so PrediQ raises `AmbiguousMatch`. Lower Silver to €350 ($385) and neither qualifies, so PrediQ raises `NoMatch`. Remove Silver’s Refund button at the original €400 and you also get `NoMatch`. The amount still exceeds the limit, but the row lacks the required button.
 
 ### Look inside web components and iframes
 

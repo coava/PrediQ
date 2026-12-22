@@ -135,29 +135,36 @@ function showApproval() {
     } else {
         result.textContent = eligible.length
             ? 'AmbiguousMatch · Gold and Silver both qualify. Lookup stopped.'
-            : 'NoMatch · No pending order has both a Refund button and an amount above its limit.';
+            : hasRefund(silver)
+                ? 'NoMatch · Silver is worth $385. Neither pending order exceeds its limit.'
+                : 'NoMatch · Silver exceeds its limit but has no Refund button.';
     }
 }
 
-const goldAction = document.querySelector('#gold-action');
-const goldButton = gold.querySelector('button');
-goldAction.onclick = () => {
-    const remove = hasRefund(gold);
-    gold.cells[3].replaceChildren(remove ? '—' : goldButton);
-    goldAction.textContent = remove ? 'Restore Gold’s Refund button' : 'Remove Gold’s Refund button';
-    showApproval();
-};
+const controls = approval.querySelectorAll('.controls button');
+function bindChange(button, restore, update) {
+    const label = button.textContent;
+    let changed = false;
+    button.onclick = () => {
+        changed = !changed;
+        for (const control of controls) control.disabled = changed && control !== button;
+        button.textContent = changed ? restore : label;
+        update(changed);
+        showApproval();
+    };
+}
+
+const silverButton = silver.querySelector('button');
+bindChange(document.querySelector('#silver-action'), 'Restore Silver’s Refund button', removed => {
+    silver.cells[3].replaceChildren(removed ? '—' : silverButton);
+});
 
 function bindAmount(button, row, alternative, symbol, restore) {
     const original = row.dataset.amount;
-    const label = button.textContent;
-    button.onclick = () => {
-        const changed = row.dataset.amount === original;
+    bindChange(button, restore, changed => {
         row.dataset.amount = changed ? alternative : original;
         row.cells[2].firstChild.textContent = symbol + row.dataset.amount;
-        button.textContent = changed ? restore : label;
-        showApproval();
-    };
+    });
 }
 bindAmount(goldToggle, gold, '301', '$', 'Restore Gold to $250');
 bindAmount(silverToggle, silver, '350', '€', 'Restore Silver to €400');

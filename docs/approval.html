@@ -68,8 +68,11 @@ refund = prediq(driver).within(eligible).find(button("Refund"))</code></pre>
 <pre><code>requires_approval("400", "EUR", "Silver")  # True</code></pre>
 <p>The function converts €400 to $440, above the $400 limit, so the lambda keeps Silver. Gold fails the limit check. The status condition has already excluded Platinum.</p>
 <p><code>within(eligible)</code> counts rows that pass every specified condition. It requires exactly one. Only then does <code>find()</code> look inside that row for the Refund button.</p>
-<h2>Try changing the amounts</h2>
-<p>Raise Gold to $301. With both buttons present, PrediQ raises <code>AmbiguousMatch</code>. Remove Gold’s button and only Silver qualifies. Restore the button before the next change. Lower Silver to €350 and only Gold qualifies. Restore Gold to $250 and PrediQ raises <code>NoMatch</code>.</p>
+<h2>Try one change at a time</h2>
+<p>Restore each change before trying the next one.</p>
+<p><strong>Raise Gold to $301.</strong> Gold and Silver both qualify, so PrediQ raises <code>AmbiguousMatch</code>.</p>
+<p><strong>Lower Silver to €350.</strong> At $385, Silver falls below its $400 limit. Neither pending order qualifies, so PrediQ raises <code>NoMatch</code>.</p>
+<p><strong>Remove Silver’s Refund button.</strong> Silver still exceeds its limit, but its row no longer contains Refund. PrediQ raises <code>NoMatch</code> before the final button lookup.</p>
 <p><a href="./#approval">Try the interactive table</a> · <a href="https://github.com/coava/PrediQ/blob/main/examples/python/interop.py">Run the Selenium and Playwright example ↗</a></p>
 </article></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
