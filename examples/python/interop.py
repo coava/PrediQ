@@ -19,7 +19,11 @@ def requires_approval(amount, currency, tier):
     return Decimal(amount) * rates[currency] > limits[tier]
 
 
-pending = row().has_cell(cell().text("Alex Smith")).attr("data-status", "pending")
+pending = (
+    row().has_cell(cell().text("Alex Smith"))
+    .attr("data-status", "pending")
+    .any("descendants", button("Refund"))
+)
 fields = attr("data-amount"), attr("data-currency"), attr("data-tier")
 eligible = pending.reads(*fields).filter(
     lambda f: requires_approval(f["data-amount"], f["data-currency"], f["data-tier"])
@@ -58,6 +62,13 @@ def check_policy(search, evaluate):
             assert error.step == 0
         else:
             raise AssertionError(f"Expected {expected.__name__} at the row step")
+    # Gold exceeds its limit but has no button. Only Silver remains eligible.
+    evaluate("""() => {
+        const gold = document.querySelector('[data-tier="Gold"]');
+        gold.dataset.amount = '301';
+        gold.querySelector('button').remove();
+        document.querySelector('[data-tier="Silver"]').dataset.amount = '400';
+    }""")
     assert evaluate("() => document.querySelector('output').textContent") == "Silver"
 
 
@@ -68,6 +79,7 @@ if __name__ == "__main__":
         driver.get(URL)
         use_selenium(driver)
         check_policy(selenium(driver), lambda js: driver.execute_script(f"return ({js})()"))
+        assert selenium(driver).within(eligible).find(refund).is_displayed()
         print("Selenium selected Silver and rejected ambiguous and missing orders.")
 
     with sync_playwright() as api:
@@ -77,5 +89,10 @@ if __name__ == "__main__":
         pw.goto(URL)
         use_playwright(pw)
         check_policy(playwright(pw), pw.evaluate)
+        handle = playwright(pw).within(eligible).find(refund)
+        try:
+            assert handle.is_visible()
+        finally:
+            handle.dispose()
         print("Playwright selected Silver and rejected ambiguous and missing orders.")
         browser.close()

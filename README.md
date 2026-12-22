@@ -20,7 +20,7 @@ PrediQ handles element discovery, filtering, scope resolution and ambiguity dete
 
 ### 1️⃣ Two Alex Smiths — Find the order above $200
 
-Both rows have a Refund button. The name matches both customers, but only the $250 order qualifies.
+A row qualifies if the customer is Alex Smith, the amount exceeds $200 and the row contains a Refund button. Both rows have a button, but only the $250 order qualifies.
 
 ![Two Alex Smith orders for $40 and $250, each with a Refund button. The $250 order is highlighted.](docs/images/alex-amount-orders.png)
 
@@ -51,6 +51,8 @@ headers = table.get_by_role("columnheader").all_inner_texts()
 customer, amount = headers.index("Customer"), headers.index("Amount")
 eligible = []
 for order in table.locator("tbody > tr").all():
+    if not order.get_by_role("button", name="Refund", exact=True).count():
+        continue
     cells = order.get_by_role("cell")
     if cells.nth(customer).inner_text() != "Alex Smith":
         continue
@@ -68,14 +70,32 @@ refund = eligible[0].get_by_role("button", name="Refund", exact=True)
 ```python
 from prediq import button, column, row
 
-order = row().has_columns(
+candidates = row().has_columns(
     column("Customer").text("Alex Smith"),
     column("Amount").currency().gt(200),
+)
+order = candidates.any("descendants", button("Refund"))
+refund = page.within(order).find(button("Refund"))
+```
+
+**The same query finds the $250 order after the columns move.** Raise $40 to $300 with both buttons present and both orders qualify. Then `within` raises `AmbiguousMatch` before the final button lookup.
+
+#### What if only one Refund button remains?
+
+Remove the first button. At $300 and $250, both orders exceed $200, but only the $250 row contains Refund. The query selects that button. Lower $250 to $150 and neither row satisfies both conditions. `within(order)` raises `NoMatch` and the final `find()` never runs.
+
+#### Prefer a lambda?
+
+Keep the typed currency check above. Replace the descendant condition with a lambda over each read-only candidate row. This example checks literal HTML buttons by their name.
+
+```python
+order = candidates.filter(
+    lambda r: any(e.tag == "button" and e.name == "Refund" for e in r.descendants)
 )
 refund = page.within(order).find(button("Refund"))
 ```
 
-**The same query finds the $250 order after the columns move.** Change the $40 order to $300 and both orders qualify. Then `within` raises `AmbiguousMatch` before searching for a button.
+`column("Amount").currency().gt(200)` compares US dollars using decimal arithmetic. It accepts an integer or a finite `Decimal` threshold. Exactly $200 fails the strict comparison.
 
 The [currency helper](docs/query-reference.md#named-columns-and-us-dollar-amounts) uses a full snapshot and supports simple HTML tables with US dollar amounts.
 
@@ -83,7 +103,7 @@ The [currency helper](docs/query-reference.md#named-columns-and-us-dollar-amount
 
 ### 2️⃣ Three Alex Smiths — Find the order that needs approval
 
-All three orders have a Refund button. Only pending orders qualify, and the amount in US dollars must exceed the customer's membership limit.
+All three orders have a Refund button. An order must be pending, contain a Refund button and exceed the membership limit after conversion to US dollars.
 
 ![Three Alex Smith orders with identical Refund buttons. The pending 400 EUR Silver order is highlighted.](docs/images/alex-approval-orders.png)
 
@@ -111,7 +131,7 @@ def requires_approval(amount, currency, tier):
 ```python
 pending = pw.locator('tr[data-status="pending"]').filter(
     has=pw.get_by_role("cell", name="Alex Smith", exact=True)
-)
+).filter(has=pw.get_by_role("button", name="Refund", exact=True))
 eligible = []
 for order in pending.all():
     if requires_approval(
@@ -133,7 +153,11 @@ Declare the fields the function needs. PrediQ supplies them to the Python callba
 ```python
 from prediq import attr, button, cell, row
 
-pending = row().has_cell(cell().text("Alex Smith")).attr("data-status", "pending")
+pending = (
+    row().has_cell(cell().text("Alex Smith"))
+    .attr("data-status", "pending")
+    .any("descendants", button("Refund"))
+)
 fields = attr("data-amount"), attr("data-currency"), attr("data-tier")
 eligible = pending.reads(*fields).filter(
     lambda f: requires_approval(f["data-amount"], f["data-currency"], f["data-tier"])
@@ -141,7 +165,7 @@ eligible = pending.reads(*fields).filter(
 refund = page.within(eligible).find(button("Refund"))
 ```
 
-Raise the Gold order to $301 and both pending orders qualify. PrediQ raises `AmbiguousMatch` at the row step. If neither qualifies, it raises `NoMatch`. The same query handles all three outcomes.
+Raise Gold to $301 with both buttons present and both pending orders qualify. PrediQ raises `AmbiguousMatch` at the row step. If neither qualifies, it raises `NoMatch`. Remove Gold’s Refund button while Gold is $301 and Silver is €400. Only Silver qualifies. The descendant check runs before the row count is checked.
 
 ### Look inside web components and iframes
 
@@ -194,10 +218,10 @@ The builder matches the button's name. The lambda checks its rendered text. They
 | Does the lookup… | Selenium + XPath | Playwright | PrediQ |
 | --- | --- | --- | --- |
 | Find a button by its row's contents? | **YES** — XPath predicate | **YES** — `filter(has=…)` | **YES** — `within` |
-| Reject two matching rows automatically when [only one has a button](docs/locator-comparison.md#after-the-refund-one-button-remains)? | **NO** — the XPath returns one button | **NO** — the final locator is unique | **YES** — `within` rejects the two rows |
+| Require exactly one eligible row before the final button lookup? | **NO** — check the row count separately | **NO** — assert the row count separately | **YES** — `within` checks the full row rule |
 | Reject two matching buttons before a single click? | **NO** — `find_element` takes the first | **YES** — `click()` requires one target | **YES** — `find` requires one target |
 | Identify the ambiguous row step automatically? | **NO** — count the rows separately | **NO** — assert the row count separately | **YES** — `AmbiguousMatch` identifies the step |
-| Compare a numeric amount with a fixed limit? | **YES** — `number(@data-amount) > 200` | **YES** — use an XPath locator | **YES** — compare in `filter` |
+| Compare a numeric amount with a fixed limit? | **YES** — `number(@data-amount) > 200` | **YES** — use an XPath locator | **YES** — `column("Amount").currency().gt(200)` for US dollar text |
 | Call an existing Python approval policy inside the locator? | **NO** — extract the fields first | **NO** — apply the policy outside the locator | **YES** — pass it to `filter` |
 | Use a third-party Python scorer inside the locator? | **NO** — XPath cannot call RapidFuzz | **NO** — page evaluation runs JavaScript | **YES** — call it from the predicate |
 | Automatically require one eligible row after Python filtering? | **NO** — check the filtered list | **NO** — check the filtered list | **YES** — `within(eligible)` checks the result |

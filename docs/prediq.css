@@ -81,6 +81,15 @@ article code{color:#b3ffea}
 .highlight{background:#174640;box-shadow:0 0 0 2px #174640;border-radius:3px}
 .highlight.warning{color:#ffc484;background:#513520;box-shadow:0 0 0 2px #513520}
 @media(max-width:920px){.walkthrough .split{grid-template-columns:1fr}}
-@media(max-width:560px){.steps button{flex:1;padding:6px 3px}.steps button:nth-child(2){flex:1.45}#tree{padding:14px;font-size:13px}.walkthrough pre{font-size:clamp(11px,3.2vw,13px)}}
+@media(max-width:560px){.steps button{flex:1 0 45%;padding:8px 3px}#tree{padding:14px;font-size:13px}.walkthrough pre{font-size:clamp(11px,3.2vw,13px)}}
 @media(max-width:920px){.hero,.split,.links{grid-template-columns:1fr;gap:26px}.hero,section{padding:44px 0}h1{font-size:clamp(35px,8vw,57px)}}
 @media(max-width:560px){nav,footer{gap:12px;font-size:12px}.brand{font-size:19px}nav{height:62px}td,th,.controls,output,.bar,pre{padding:14px 10px}table{font-size:14px}td span,button{font-size:12px;padding:7px}article{margin:36px auto}footer{flex-wrap:wrap}}
+.intro small{display:block;margin-bottom:12px}
+.hero .note{font-size:15px;margin:14px 0}
+.install pre,.integration pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.integration b{color:#94caff}
+.boundaries h2{margin-top:0}
+
+.alternative{margin:20px 0}
+.alternative summary{cursor:pointer;color:var(--accent);font-weight:600}
+#presence{display:inline;box-decoration-break:clone}

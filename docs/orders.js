@@ -1,5 +1,5 @@
 const table = document.querySelector('.walkthrough table');
-const price = document.querySelector('#price');
+const amounts = [40, 250];
 const steps = document.querySelectorAll('[data-step]');
 const tree = document.querySelector('#tree');
 const explanation = document.querySelector('#step-result');
@@ -14,25 +14,36 @@ function node(parent, tag, value = '') {
     return item;
 }
 
+function hasRefund(row) {
+    return row.querySelector('button')?.textContent === 'Refund';
+}
+
 function render() {
-    document.querySelector('#query-price').textContent = price.textContent;
     const headers = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
     const rows = Array.from(table.tBodies[0].rows);
-    // The illustration has two fixed prices and a toggle, all in US dollars.
-    const matches = rows.filter(row =>
+    const overLimit = row =>
         row.cells[headers.indexOf('Customer')].textContent === 'Alex Smith' &&
-        Number(row.cells[headers.indexOf('Amount')].textContent.slice(1)) > 200);
-    const both = matches.length === 2;
-    const stopped = both && step === 'refund';
+        amounts[row.sectionRowIndex] > 200;
+    const candidates = rows.filter(overLimit);
+    const matches = candidates.filter(hasRefund);
+    const stopped = step === 'refund' && !matches.length;
     const active = stopped ? 'scope' : step;
 
     for (const panel of document.querySelectorAll('#two-orders .hero .panel')) {
         const result = panel.querySelector('output');
-        result.classList.toggle('error', both);
-        result.textContent = both ? 'AmbiguousMatch · 2 rows above $200. Lookup stopped.' : 'One qualifying row · $250.00';
-        panel.querySelector('.controls button:last-child').textContent = both ? 'Restore $40' : 'Change $40 to $300';
+        const orders = Array.from(panel.querySelectorAll('tbody tr'));
+        const eligible = orders.filter(overLimit).filter(hasRefund);
+        const selected = eligible.length === 1 ? eligible[0] : null;
+        result.classList.toggle('error', !selected);
+        result.textContent = selected
+            ? 'Refund found in the $' + amounts[selected.sectionRowIndex] + ' order.'
+            : eligible.length ? 'AmbiguousMatch · Two orders above $200 have Refund buttons.'
+            : 'NoMatch · No order above $200 has a Refund button. Final lookup skipped.';
+        panel.querySelector('[id$="more"]').textContent = amounts[0] === 300 ? 'Restore $40' : 'Change $40 to $300';
+        panel.querySelector('[id$="less"]').textContent = amounts[1] === 150 ? 'Restore $250' : 'Change $250 to $150';
         for (const row of panel.querySelectorAll('tbody tr')) {
-            row.classList.toggle('chosen', !both && row.sectionRowIndex === matches[0].sectionRowIndex);
+            row.cells[headers.indexOf('Amount')].textContent = '$' + amounts[row.sectionRowIndex].toFixed(2);
+            row.classList.toggle('chosen', row === selected);
         }
     }
     for (const button of steps) button.setAttribute('aria-pressed', button.dataset.step === step);
@@ -46,15 +57,15 @@ function render() {
     for (const row of rows) {
         const qualifies = matches.includes(row);
         const branch = node(body, 'tr');
-        const candidate = step === 'customer' || qualifies;
+        const candidate = step === 'customer' || (step === 'amount' ? candidates.includes(row) : qualifies);
         branch.classList.toggle('candidate', candidate);
-        branch.classList.toggle('warning', stopped);
+        branch.classList.toggle('warning', stopped && candidate);
         for (const cell of row.cells) {
             const action = cell.querySelector('button');
             const leaf = node(branch, 'td', action ? '' : cell.textContent);
             const target = action ? node(leaf, 'button', cell.textContent) : leaf;
             if (candidate && !stopped && headers[cell.cellIndex] ===
-                {customer: 'Customer', amount: 'Amount', refund: 'Action'}[step]) {
+                {customer: 'Customer', amount: 'Amount', presence: 'Action', refund: 'Action'}[step]) {
                 target.classList.add('highlight');
             }
         }
@@ -62,8 +73,12 @@ function render() {
     explanation.classList.toggle('error', stopped);
     explanation.textContent = {
         customer: 'Both rows match “Alex Smith”. Check the amount next.',
-        amount: both ? 'Both $300 and $250 exceed $200. Two rows qualify.' : 'Only $250 exceeds $200. One row qualifies.',
-        refund: both ? 'AmbiguousMatch · within(order) found two rows. The button lookup never runs.' : 'One row qualifies. find() selects Refund in the $250 order.'
+        amount: candidates.length === 1 ? 'Only $' + amounts[candidates[0].sectionRowIndex] + ' exceeds $200.' :
+            candidates.length ? 'Both orders exceed $200.' : 'Neither order exceeds $200.',
+        presence: matches.length ? 'Only the $250 order exceeds $200 and contains Refund.' :
+            candidates.length ? 'The $300 order has no Refund button.' : 'No rows passed the amount check.',
+        refund: stopped ? 'NoMatch · within(order) found no eligible row. The final find() never runs.' :
+            'One row qualifies. find() selects Refund in the $250 order.'
     }[step];
 }
 
@@ -74,7 +89,11 @@ for (const button of steps) {
     };
 }
 document.querySelector('#more').onclick = document.querySelector('#query-more').onclick = () => {
-    price.textContent = price.textContent === '$40.00' ? '$300.00' : '$40.00';
+    amounts[0] = amounts[0] === 40 ? 300 : 40;
+    render();
+};
+document.querySelector('#less').onclick = document.querySelector('#query-less').onclick = () => {
+    amounts[1] = amounts[1] === 250 ? 150 : 250;
     render();
 };
 document.querySelector('#swap').onclick = document.querySelector('#query-swap').onclick = () => {
@@ -97,7 +116,7 @@ function dollars(row) {
 
 function showApproval() {
     const rows = Array.from(approval.querySelectorAll('tbody tr'));
-    const eligible = rows.filter(row => row.dataset.status === 'pending' &&
+    const eligible = rows.filter(row => row.dataset.status === 'pending' && hasRefund(row) &&
         dollars(row) > limits[row.dataset.tier]);
     for (const row of rows) row.classList.toggle('chosen', eligible.length === 1 && row === eligible[0]);
     const result = approval.querySelector('output');
@@ -108,9 +127,18 @@ function showApproval() {
     } else {
         result.textContent = eligible.length
             ? 'AmbiguousMatch · Gold and Silver both qualify. Lookup stopped.'
-            : 'NoMatch · Neither pending order exceeds its limit.';
+            : 'NoMatch · No pending order has both a Refund button and an amount above its limit.';
     }
 }
+
+const goldAction = document.querySelector('#gold-action');
+const goldButton = gold.querySelector('button');
+goldAction.onclick = () => {
+    const remove = hasRefund(gold);
+    gold.cells[3].replaceChildren(remove ? '—' : goldButton);
+    goldAction.textContent = remove ? 'Restore Gold’s Refund button' : 'Remove Gold’s Refund button';
+    showApproval();
+};
 
 function bindAmount(button, row, alternative, symbol, restore) {
     const original = row.dataset.amount;

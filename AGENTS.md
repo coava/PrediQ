@@ -18,6 +18,10 @@ Codex uses `.agents/skills/` and Claude Code uses `.claude/skills/`. If a skill 
 
 Edit skills in `skills/`. The maintainer installs all five with `python scripts/install-skills.py both --internal`. Without `--internal`, only `prediq` is installed. The installer preserves conflicting files. See [the update instructions](docs/skills.md) before reinstalling.
 
+## UI verification
+
+Use PrediQ for UI automation during verification, including tests of the project website and interactive examples. Locate controls through PrediQ, exercise the relevant interactions and verify the observable results. Use standalone PrediQ or its adapters with an existing session. If PrediQ cannot cover a step, report the limitation, any fallback used and what remains unverified.
+
 ## Maintainer workflow
 
 - Respect read-only requests. Use existing evidence and identify any checks that would require changes or generate files.

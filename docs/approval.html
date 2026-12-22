@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Alex Smiths | Approval rules in XPath, Playwright and PrediQ</title>
+<meta name="description" content="Compare XPath, Playwright and PrediQ for UI automation when a Python approval policy depends on currency, membership and order status.">
+<link rel="canonical" href="https://coava.github.io/PrediQ/approval.html">
+<meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-approval-orders.png">
+<link rel="stylesheet" href="prediq.css">
+</head>
+<body>
+<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Two Alex Smiths</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<main><article><small>PYTHON &nbsp; / &nbsp; WINDOWS x64 · 0.3.0 DEVELOPER PREVIEW</small>
+<h1>Three Alex Smiths. <em>Which refund needs approval?</em></h1>
+<p>The biggest number on the screen is 80,000. That order is archived. Of the two pending orders, only Silver needs approval. At the example exchange rate, €400 is $440, above Silver’s $400 limit. Gold’s $250 is below its $300 limit.</p>
+<img src="images/alex-approval-orders.png" alt="Gold and Silver orders are pending. The Silver order and its Refund button are highlighted. Platinum is archived.">
+<h2>One policy for all three approaches</h2>
+<p>First require a pending Alex Smith row with a Refund button. Then apply your application’s approval function. The rates are fixed for the example. An order exactly at the limit needs no approval.</p>
+<pre><code>from decimal import Decimal
+
+rates = {"USD": Decimal("1"), "EUR": Decimal("1.10"), "JPY": Decimal("0.007")}
+limits = {"Gold": 300, "Silver": 400, "Platinum": 500}
+
+def requires_approval(amount, currency, tier):
+    return Decimal(amount) * rates[currency] &gt; limits[tier]</code></pre>
+<h2>XPath narrows the candidates</h2>
+<p>On the <a href="https://github.com/coava/PrediQ/blob/main/conformance/approval.html">sample table</a>, this expression selects the pending Alex Smith orders that contain Refund. Browser XPath cannot call the Python function. Read each row’s attributes in your test to apply the policy.</p>
+<pre><code>//tr[@data-status='pending' and td[normalize-space(.)='Alex Smith']
+     and .//button[normalize-space(.)='Refund']]</code></pre>
+<img loading="lazy" src="images/alex-approval-dom.png" alt="Each row exposes status, amount, currency and tier as data attributes.">
+<h2>Playwright checks the rows in Python</h2>
+<p>Given a synchronous Playwright page named <code>pw</code> and a settled table, collect the qualifying rows and check the count before looking for Refund.</p>
+<pre><code>pending = pw.locator('tr[data-status="pending"]').filter(
+    has=pw.get_by_role("cell", name="Alex Smith", exact=True)
+).filter(has=pw.get_by_role("button", name="Refund", exact=True))
+eligible = []
+for order in pending.all():
+    if requires_approval(
+        order.get_attribute("data-amount"),
+        order.get_attribute("data-currency"),
+        order.get_attribute("data-tier"),
+    ):
+        eligible.append(order)
+
+if len(eligible) != 1:
+    raise ValueError(f"Expected one eligible order, found {len(eligible)}")
+refund = eligible[0].get_by_role("button", name="Refund", exact=True)</code></pre>
+<h2>PrediQ calls the policy inside the query</h2>
+<p>Declare the three fields with <code>reads()</code>. The lambda passes them to the same Python function. With an existing Selenium driver, <code>within(eligible)</code> requires one qualifying row before <code>find()</code> returns its Refund button as a Selenium <code>WebElement</code>.</p>
+<pre><code>from prediq import attr, button, cell, row
+from prediq.selenium import prediq
+
+pending = (
+    row().has_cell(cell().text("Alex Smith"))
+    .attr("data-status", "pending")
+    .any("descendants", button("Refund"))
+)
+fields = attr("data-amount"), attr("data-currency"), attr("data-tier")
+eligible = pending.reads(*fields).filter(
+    lambda f: requires_approval(
+        f["data-amount"], f["data-currency"], f["data-tier"]
+    )
+)
+refund = prediq(driver).within(eligible).find(button("Refund"))</code></pre>
+<h2>Try changing the amounts</h2>
+<p>Raise Gold to $301. With both buttons present, PrediQ raises <code>AmbiguousMatch</code>. Remove Gold’s button and only Silver qualifies. Restore the button before the next change. Lower Silver to €350 and only Gold qualifies. Restore Gold to $250 and PrediQ raises <code>NoMatch</code>.</p>
+<p><a href="./#approval">Try the interactive table</a> · <a href="https://github.com/coava/PrediQ/blob/main/examples/python/interop.py">Run the Selenium and Playwright example ↗</a></p>
+</article></main>
+<footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
+</body>
+</html>

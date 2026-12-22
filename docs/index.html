@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PrediQ | UI queries for Python, Rust and C#</title>
-<meta name="description" content="Find UI elements with typed queries, relationships and business rules. Try an interactive comparison with XPath and Playwright.">
+<meta name="description" content="PrediQ is an XPath alternative for UI automation in Python, Rust and C#. Compare typed queries and business rules with XPath and Playwright.">
 <link rel="canonical" href="https://coava.github.io/PrediQ/">
 <meta property="og:title" content="PrediQ | UI queries for Python, Rust and C#">
-<meta property="og:description" content="Find UI elements with typed queries, relationships and business rules. Try an interactive comparison with XPath and Playwright.">
+<meta property="og:description" content="PrediQ is an XPath alternative for UI automation in Python, Rust and C#. Compare typed queries and business rules with XPath and Playwright.">
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
 <link rel="stylesheet" href="prediq.css">
 </head>
@@ -15,66 +15,83 @@
 <header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
 <main>
 <section class="intro">
+<small>WINDOWS x64 &nbsp; / &nbsp; 0.3.0 DEVELOPER PREVIEW</small>
 <h1>What is <em>PrediQ?</em></h1>
 <p>PrediQ is an open-source UI query engine for Rust, Python and C#. It’s an XPath alternative for finding elements by their relationships, typed predicates and your own business rules.</p>
 </section>
 <section id="two-orders">
 <div class="hero">
-<div><small>EXAMPLE 01 &nbsp; / &nbsp; ORDER AMOUNT</small>
+<div><small>EXAMPLE 01 &nbsp; / &nbsp; ORDER AMOUNT · PYTHON</small>
 <h2>Two Alex Smiths.<br><em>Which Refund?</em></h2>
-<p>Find the order above $200. PrediQ checks that exactly one row qualifies before it looks for the button.</p>
+<p>Find an Alex Smith order above $200 that contains a Refund button. <code>within(order)</code> requires exactly one row meeting all three conditions. Then <code>find()</code> returns its button.</p>
+<p>Try lowering $250 to $150. Neither order qualifies, so PrediQ raises <code>NoMatch</code> before the final <code>find()</code> runs.</p>
+<p class="note">Python only in 0.3.0 · <code>column("Amount").currency().gt(200)</code> compares US dollar amounts as decimals. Exactly $200 does not qualify.</p>
 <a class="cta" href="two-alex-smiths.html">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>Interactive illustration</span></div>
 <table aria-label="Example orders"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
 <tbody><tr><td>Alex Smith</td><td id="price">$40.00</td><td><button disabled>Refund</button></td></tr>
 <tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
-<div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button></div>
+<div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button><button id="less">Change $250 to $150</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></div>
 <div class="walkthrough">
 <div class="hero">
 <div><small>EXAMPLE 01 &nbsp; / &nbsp; VARIATION</small>
-<h3>Two Alex Smiths. <em>One Refund button.</em></h3>
-<p>Same orders, same $200 rule. This time the first row has no Refund button. If you raise $40 to $300, both orders qualify. Is it safe to pick the only button?</p>
-<p><strong>Choose the row first.</strong> <code>page.within(order)</code> requires exactly one matching order. Then <code>find(button("Refund"))</code> searches only inside that row. With two matches, PrediQ raises <code>AmbiguousMatch</code> before it even looks for a button.</p>
+<h3>One Refund button. <em>Which order qualifies?</em></h3>
+<p>Same two Alex Smiths, but the first order has no Refund button. A search for “Refund” alone always returns the second order’s button, regardless of the amounts.</p>
+<p>Set the amounts to $300 and $250. Both exceed $200, but only the $250 order contains Refund. <strong>Only that order qualifies.</strong></p>
+<p>Now lower $250 to $150. The $300 row lacks a button and the $150 row falls below the threshold. No single row passes both checks, so <code>within(order)</code> raises <code>NoMatch</code>.</p>
 <a class="cta" href="two-alex-smiths.html#comparison">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>One Refund button</span></div>
 <table aria-label="Orders with one Refund button"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
 <tbody><tr><td>Alex Smith</td><td id="query-price">$40.00</td><td>—</td></tr>
 <tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
-<div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more">Change $40 to $300</button></div>
+<div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more">Change $40 to $300</button><button id="query-less">Change $250 to $150</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></div>
 <p>Both tables share the same amounts and column order. Step through the one-button variation below.</p>
 <div class="steps" role="group" aria-label="Query step" hidden>
 <button data-step="customer">1. Find customer</button>
 <button data-step="amount">2. Apply amount &gt; $200</button>
-<button data-step="refund">3. Find Refund</button>
+<button data-step="presence">3. Require Refund</button>
+<button data-step="refund">4. Find Refund</button>
 </div>
 <div class="split">
 <div class="panel" id="tree-panel" hidden><div class="bar"><small>DOM TREE</small><span>Orders · table body</span></div>
 <div id="tree"></div></div>
 <div class="panel"><div class="bar"><small>PYTHON</small><span>Named columns · US dollars</span></div><pre><code><b>from</b> prediq <b>import</b> button, column, row
 
-order = row().has_columns(
+candidates = row().has_columns(
     <span id="customer">column(<em>"Customer"</em>).text(<em>"Alex Smith"</em>)</span>,
     <span id="amount">column(<em>"Amount"</em>).currency().gt(<strong>200</strong>)</span>,
 )
+order = candidates.<span id="presence">any(
+    <em>"descendants"</em>, button(<em>"Refund"</em>)
+)</span>
 refund = (
     page.<span id="scope">within(order)</span>
     <span id="refund">.find(button(<em>"Refund"</em>))</span>
 )</code></pre>
 <output id="step-result" hidden></output></div></div>
+<details class="alternative"><summary>Use a Python lambda for the button check</summary>
+<p>Keep the typed currency comparison above. For these HTML buttons, you can replace the descendant query with a lambda that checks each candidate row’s descendants.</p>
+<div class="panel"><pre><code>order = candidates.filter(
+    <b>lambda</b> r: any(
+        e.tag == <em>"button"</em> and e.name == <em>"Refund"</em>
+        for e in r.descendants
+    )
+)
+refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></details>
 <p class="note">This JavaScript illustration follows the <a href="two-alex-smiths.html">Python example you can run locally</a>.</p>
 </div>
 </section>
 <section id="approval">
 <div class="hero">
-<div><small>EXAMPLE 02 &nbsp; / &nbsp; BUSINESS RULES</small>
+<div><small>EXAMPLE 02 &nbsp; / &nbsp; BUSINESS RULES · PYTHON</small>
 <h2>Three Alex Smiths.<br><em>Which refund needs approval?</em></h2>
-<p>Now the rule depends on membership. Only pending orders above the customer’s limit need approval. Gold has a $300 limit, Silver $400 and Platinum $500.</p>
+<p>Now the rule depends on membership. The order must be pending, contain a Refund button and exceed the customer’s limit. Gold has a $300 limit, Silver $400 and Platinum $500.</p>
 <p>Initially, only Silver qualifies. At $1.10 per euro, €400 converts to $440. Gold’s $250 falls below its limit, and the policy skips the archived Platinum order.</p>
-<a class="cta" href="https://github.com/coava/PrediQ#approval-policy">Compare with XPath and Playwright →</a></div>
+<a class="cta" href="approval.html">Compare with XPath and Playwright →</a></div>
 <div class="panel"><div class="bar"><small>ORDERS</small><span>Manager approval</span></div>
 <table aria-label="Alex Smith orders by membership tier">
 <thead><tr><th>Customer</th><th>Tier</th><th>Amount</th><th>Action</th></tr></thead>
@@ -83,15 +100,20 @@ refund = (
 <tr data-tier="Silver" data-status="pending" data-amount="400" data-currency="EUR" class="chosen"><td>Alex Smith</td><td>Silver</td><td>€400<span>Pending</span></td><td><button disabled>Refund</button></td></tr>
 <tr data-tier="Platinum" data-status="archived" data-amount="80000" data-currency="JPY"><td>Alex Smith</td><td>Platinum</td><td>¥80,000<span>Archived</span></td><td><button disabled>Refund</button></td></tr>
 </tbody></table>
-<div class="controls" hidden><button id="gold">Raise Gold to $301</button><button id="silver">Lower Silver to €350</button></div>
+<div class="controls" hidden><button id="gold">Raise Gold to $301</button><button id="silver">Lower Silver to €350</button><button id="gold-action">Remove Gold’s Refund button</button></div>
 <output>Silver qualifies · $440 exceeds $400.</output>
 </div></div>
 <div class="split">
 <div><h3>Use your own approval policy.</h3>
-<p>Each row stores its amount, currency and tier as attributes. <code>reads()</code> supplies those fields to the lambda, which calls your Python function for each pending order.</p>
-<p>Try raising Gold to $301. Now two orders need approval. Lower Silver to €350 ($385) and only Gold qualifies. Restore Gold to $250 and neither qualifies.</p></div>
+<p>Each row stores its amount, currency and tier as attributes. <code>reads()</code> supplies those fields to the lambda, which calls your Python function for each pending order with a Refund button.</p>
+<p>Raise Gold to $301. With both buttons present, two orders qualify. Remove Gold’s Refund button and only Silver qualifies. Lower Silver to €350 ($385) and neither qualifies.</p></div>
 <div class="panel"><div class="bar"><small>PYTHON</small><span>Approval policy · query excerpt</span></div>
-<pre><code>eligible = pending.reads(
+<pre><code>pending = (
+    row().has_cell(cell().text(<em>"Alex Smith"</em>))
+    .attr(<em>"data-status"</em>, <em>"pending"</em>)
+    .any(<em>"descendants"</em>, button(<em>"Refund"</em>))
+)
+eligible = pending.reads(
     attr(<em>"data-amount"</em>),
     attr(<em>"data-currency"</em>),
     attr(<em>"data-tier"</em>),
@@ -105,10 +127,31 @@ refund = (
 refund = page.within(eligible).find(
     button(<em>"Refund"</em>)
 )</code></pre></div></div>
-<p class="note">This JavaScript illustration uses fixed example rates. <a href="https://github.com/coava/PrediQ#approval-policy">See the full Python policy and query.</a></p>
+<p class="note">This JavaScript illustration uses fixed example rates. <a href="approval.html">See the full Python policy and query.</a></p>
 </section>
-<section><small>GET STARTED</small><h2>Run your first query.</h2>
-<p>Use PrediQ standalone or keep your Selenium or Playwright session in Python and C#. Combine typed queries with local callbacks. Windows desktop automation is in preview.</p>
+<section class="split integration">
+<div><small>SELENIUM &amp; PLAYWRIGHT &nbsp; / &nbsp; PYTHON &amp; C#</small>
+<h2>Keep your browser session.</h2>
+<p>Use the approval rule above with an existing Selenium driver. PrediQ returns a Selenium <code>WebElement</code> in Python, so you can keep using your usual waits and actions.</p>
+<p>In Playwright, use a live locator for portable queries. The Python approval function runs outside the browser, so this lookup returns an <code>ElementHandle</code>.</p>
+<p class="note"><a href="https://github.com/coava/PrediQ/blob/main/docs/native-interop.md">Selenium and Playwright setup and examples ↗</a></p></div>
+<div class="panel"><div class="bar"><small>PYTHON</small><span>Selenium · continued from Example 02</span></div>
+<pre><code><b>from</b> prediq.selenium <b>import</b> prediq
+
+refund = (
+    prediq(driver).within(eligible)
+    .find(button(<em>"Refund"</em>))
+)</code></pre></div></section>
+<section class="boundaries">
+<h2>Inside shadow DOM and iframes</h2>
+<p>Use <code>.shadow()</code> to enter an open shadow root, including in Selenium and Playwright. For an iframe, use <code>.frame()</code> in standalone Chrome or Edge. In Selenium or Playwright, select the frame with the framework first.</p>
+<p class="note"><a href="https://github.com/coava/PrediQ/blob/main/docs/browser-automation.md#shadow-roots-and-frames">See examples and browser limits ↗</a></p>
+</section>
+<section><small>GET STARTED</small><h2>Install PrediQ.</h2>
+<p>On Windows x64 with 64-bit Python 3.12 or later, run this command in your project environment. The wheel includes the Rust engine.</p>
+<div class="panel install"><div class="bar"><small>POWERSHELL</small><span>Python · 0.3.0 preview</span></div>
+<pre><code>python -m pip install https://raw.githubusercontent.com/coava/PrediQ/main/packages/python/0.3.0/prediq-0.3.0-py3-none-win_amd64.whl</code></pre></div>
+<p class="note"><a href="two-alex-smiths.html#run">Run the two-order example in Chrome →</a></p>
 <div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
 <script src="orders.js"></script></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
