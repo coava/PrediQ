@@ -1,20 +1,81 @@
+const table = document.querySelector('.hero table');
 const price = document.querySelector('#price');
-const rows = document.querySelectorAll('tbody tr');
-const result = document.querySelector('output');
+const result = document.querySelector('.hero output');
 const more = document.querySelector('#more');
+const steps = document.querySelectorAll('[data-step]');
+const tree = document.querySelector('#tree');
+const explanation = document.querySelector('#step-result');
+let step = 'refund';
+
+function node(parent, tag, value = '') {
+    const item = document.createElement('div');
+    const label = document.createElement('code');
+    label.textContent = '<' + tag + '>';
+    item.append(label, value);
+    parent.append(item);
+    return item;
+}
+
 function render() {
-    const both = price.textContent === '$300.00';
-    rows[1].classList.toggle('chosen', !both);
+    const headers = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
+    const rows = Array.from(table.tBodies[0].rows);
+    // The illustration has two fixed prices and a toggle, all in US dollars.
+    const matches = rows.filter(row =>
+        row.cells[headers.indexOf('Customer')].textContent === 'Alex Smith' &&
+        Number(row.cells[headers.indexOf('Amount')].textContent.slice(1)) > 200);
+    const both = matches.length === 2;
+    const stopped = both && step === 'refund';
+    const active = stopped ? 'scope' : step;
+
     result.classList.toggle('error', both);
     result.textContent = both ? 'AmbiguousMatch · 2 rows above $200. Lookup stopped.' : 'One qualifying row · $250.00';
     more.textContent = both ? 'Restore $40' : 'Change $40 to $300';
+    for (const button of steps) button.setAttribute('aria-pressed', button.dataset.step === step);
+    for (const part of document.querySelectorAll('.walkthrough pre span')) {
+        part.classList.toggle('highlight', part.id === active);
+        part.classList.toggle('warning', stopped && part.id === active);
+    }
+
+    tree.replaceChildren();
+    const body = node(tree, 'tbody');
+    for (const row of rows) {
+        const qualifies = matches.includes(row);
+        row.classList.toggle('chosen', qualifies && !both);
+        const branch = node(body, 'tr');
+        const candidate = step === 'customer' || qualifies;
+        branch.classList.toggle('candidate', candidate);
+        branch.classList.toggle('warning', stopped);
+        for (const cell of row.cells) {
+            const action = headers[cell.cellIndex] === 'Action';
+            const leaf = node(branch, 'td', action ? '' : cell.textContent);
+            const target = action ? node(leaf, 'button', cell.textContent) : leaf;
+            if (candidate && !stopped && headers[cell.cellIndex] ===
+                {customer: 'Customer', amount: 'Amount', refund: 'Action'}[step]) {
+                target.classList.add('highlight');
+            }
+        }
+    }
+    explanation.classList.toggle('error', stopped);
+    explanation.textContent = {
+        customer: 'Both rows match “Alex Smith”. Check the amount next.',
+        amount: both ? 'Both $300 and $250 exceed $200. Two rows qualify.' : 'Only $250 exceeds $200. One row qualifies.',
+        refund: both ? 'AmbiguousMatch · within(order) found two rows. The button lookup never runs.' : 'One row qualifies. find() selects Refund in the $250 order.'
+    }[step];
+}
+
+for (const button of steps) {
+    button.onclick = () => {
+        step = button.dataset.step;
+        render();
+    };
 }
 more.onclick = () => {
     price.textContent = price.textContent === '$40.00' ? '$300.00' : '$40.00';
     render();
 };
 document.querySelector('#swap').onclick = () => {
-    for (const row of document.querySelectorAll('tr')) row.prepend(row.cells[1]);
+    for (const row of table.rows) row.prepend(row.cells[1]);
+    render();
 };
 render();
-document.querySelector('.controls').hidden = false;
+for (const element of document.querySelectorAll('.controls, .walkthrough [hidden]')) element.hidden = false;
