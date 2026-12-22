@@ -91,5 +91,11 @@ article code{color:#b3ffea}
 .boundaries h2{margin-top:0}
 
 .alternative{margin:20px 0}
-.alternative summary{cursor:pointer;color:var(--accent);font-weight:600}
+#two-orders .controls:not([hidden]){display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:8px}
+#two-orders .controls button{min-height:56px;padding:6px}
+#two-orders .hero output{min-height:calc(3 * 1.6 * 14px + 34px)}
+@media(max-width:560px){
+  #two-orders .controls:not([hidden]){grid-template-columns:1fr 1fr}
+  #two-orders .controls button:first-child{grid-column:1/-1;min-height:40px}
+}
 #presence{display:inline;box-decoration-break:clone}

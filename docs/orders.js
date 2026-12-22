@@ -1,5 +1,8 @@
 const table = document.querySelector('.walkthrough table');
-const amounts = [40, 250];
+const original = [40, 250];
+const alternatives = [300, 150];
+const amounts = [...original];
+const amountButtons = document.querySelectorAll('#two-orders [data-amount-index]');
 const steps = document.querySelectorAll('[data-step]');
 const tree = document.querySelector('#tree');
 const explanation = document.querySelector('#step-result');
@@ -39,12 +42,16 @@ function render() {
             ? 'Refund found in the $' + amounts[selected.sectionRowIndex] + ' order.'
             : eligible.length ? 'AmbiguousMatch · Two orders above $200 have Refund buttons.'
             : 'NoMatch · No order above $200 has a Refund button. Final lookup skipped.';
-        panel.querySelector('[id$="more"]').textContent = amounts[0] === 300 ? 'Restore $40' : 'Change $40 to $300';
-        panel.querySelector('[id$="less"]').textContent = amounts[1] === 150 ? 'Restore $250' : 'Change $250 to $150';
         for (const row of panel.querySelectorAll('tbody tr')) {
             row.cells[headers.indexOf('Amount')].textContent = '$' + amounts[row.sectionRowIndex].toFixed(2);
             row.classList.toggle('chosen', row === selected);
         }
+    }
+    for (const button of amountButtons) {
+        const i = Number(button.dataset.amountIndex);
+        button.textContent = amounts[i] === original[i]
+            ? (i === 0 ? 'Change $40 to $300' : 'Lower $250 to $150')
+            : 'Restore $' + original[i];
     }
     for (const button of steps) button.setAttribute('aria-pressed', button.dataset.step === step);
     for (const part of document.querySelectorAll('.walkthrough pre span')) {
@@ -88,14 +95,13 @@ for (const button of steps) {
         render();
     };
 }
-document.querySelector('#more').onclick = document.querySelector('#query-more').onclick = () => {
-    amounts[0] = amounts[0] === 40 ? 300 : 40;
-    render();
-};
-document.querySelector('#less').onclick = document.querySelector('#query-less').onclick = () => {
-    amounts[1] = amounts[1] === 250 ? 150 : 250;
-    render();
-};
+for (const button of amountButtons) {
+    button.onclick = () => {
+        const i = Number(button.dataset.amountIndex);
+        amounts[i] = amounts[i] === original[i] ? alternatives[i] : original[i];
+        render();
+    };
+}
 document.querySelector('#swap').onclick = document.querySelector('#query-swap').onclick = () => {
     for (const row of document.querySelectorAll('#two-orders tr')) row.prepend(row.cells[1]);
     render();

@@ -63,6 +63,11 @@ eligible = pending.reads(*fields).filter(
     )
 )
 refund = prediq(driver).within(eligible).find(button("Refund"))</code></pre>
+<h2>What does the lambda receive?</h2>
+<p>A lambda is a function written inline. Here <code>filter()</code> calls it for each pending Alex Smith row that contains Refund. Because the query uses <code>reads(*fields)</code>, <code>f</code> contains only the requested values. For the Silver row, the lambda makes this call.</p>
+<pre><code>requires_approval("400", "EUR", "Silver")  # True</code></pre>
+<p>The function converts €400 to $440, above the $400 limit, so the lambda keeps Silver. Gold fails the limit check. The status condition has already excluded Platinum.</p>
+<p><code>within(eligible)</code> counts rows that pass every specified condition. It requires exactly one. Only then does <code>find()</code> look inside that row for the Refund button.</p>
 <h2>Try changing the amounts</h2>
 <p>Raise Gold to $301. With both buttons present, PrediQ raises <code>AmbiguousMatch</code>. Remove Gold’s button and only Silver qualifies. Restore the button before the next change. Lower Silver to €350 and only Gold qualifies. Restore Gold to $250 and PrediQ raises <code>NoMatch</code>.</p>
 <p><a href="./#approval">Try the interactive table</a> · <a href="https://github.com/coava/PrediQ/blob/main/examples/python/interop.py">Run the Selenium and Playwright example ↗</a></p>

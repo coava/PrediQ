@@ -60,6 +60,17 @@ candidates = row().has_columns(
 order = candidates.any("descendants", button("Refund"))
 refund = page.within(order).find(button("Refund"))</code></pre>
 <p>This convenience has a cost. The helper takes a full snapshot and expects a rectangular HTML table with one header row. It parses US dollar amounts. For other currencies, use an explicit conversion policy. The helper is specific to Python.</p>
+<h2>Check the row with a Python lambda</h2>
+<p>A lambda is a function written inline. Keep the <code>candidates</code> query above for the name and amount. Replace the last two lines with this version to check the buttons yourself.</p>
+<pre><code>order = candidates.filter(
+    lambda r: any(
+        e.tag == "button" and e.name == "Refund"
+        for e in r.descendants
+    )
+)
+refund = page.within(order).find(button("Refund"))</code></pre>
+<p>For each candidate, <code>r</code> is a read-only view of one row. <code>r.descendants</code> includes the cells and everything inside them. Python’s <code>any()</code> returns true as soon as it finds a matching HTML button. A button in a different row cannot satisfy this test.</p>
+<p><code>within(order)</code> requires exactly one row that passes all the specified conditions. It ignores unrelated cells, such as Email. Zero matches raise <code>NoMatch</code> and multiple matches raise <code>AmbiguousMatch</code>. In either case the final <code>find()</code> never runs.</p>
 <h2>Try to break it</h2>
 <p>On Windows x64 with Chrome and Python 3.12+, install the <a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">0.3.0 wheel</a>. Save <a href="orders.html" download>orders.html</a> and the following program in the same directory. Run it from that directory. The buttons only change a local message and the page title.</p>
 <pre><code>from pathlib import Path

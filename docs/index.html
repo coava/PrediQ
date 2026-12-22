@@ -9,10 +9,10 @@
 <meta property="og:title" content="PrediQ | UI queries for Python, Rust and C#">
 <meta property="og:description" content="PrediQ is an XPath alternative for UI automation in Python, Rust and C#. Compare typed queries and business rules with XPath and Playwright.">
 <meta property="og:image" content="https://coava.github.io/PrediQ/images/alex-amount-orders.png">
-<link rel="stylesheet" href="prediq.css">
+<link rel="stylesheet" href="prediq.css?layout=orders-grid">
 </head>
 <body>
-<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="two-alex-smiths.html">Case study</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
+<header><nav><a class="brand" href="./"><span>⌖</span> PrediQ</a><a href="https://github.com/coava/PrediQ#use-prediq-in-your-own-project">Docs</a><a href="https://github.com/coava/PrediQ">GitHub ↗</a></nav></header>
 <main>
 <section class="intro">
 <small>WINDOWS x64 &nbsp; / &nbsp; 0.3.0 DEVELOPER PREVIEW</small>
@@ -31,7 +31,7 @@
 <table aria-label="Example orders"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
 <tbody><tr><td>Alex Smith</td><td id="price">$40.00</td><td><button disabled>Refund</button></td></tr>
 <tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
-<div class="controls" hidden><button id="swap">Swap columns</button><button id="more">Change $40 to $300</button><button id="less">Change $250 to $150</button></div>
+<div class="controls" hidden><button id="swap">Swap columns</button><button id="more" data-amount-index="0">Change $40 to $300</button><button id="less" data-amount-index="1">Lower $250 to $150</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></div>
 <div class="walkthrough">
@@ -46,10 +46,10 @@
 <table aria-label="Orders with one Refund button"><thead><tr><th>Customer</th><th>Amount</th><th>Action</th></tr></thead>
 <tbody><tr><td>Alex Smith</td><td id="query-price">$40.00</td><td>—</td></tr>
 <tr><td>Alex Smith</td><td>$250.00</td><td><button disabled>Refund</button></td></tr></tbody></table>
-<div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more">Change $40 to $300</button><button id="query-less">Change $250 to $150</button></div>
+<div class="controls" hidden><button id="query-swap">Swap columns</button><button id="query-more" data-amount-index="0">Change $40 to $300</button><button id="query-less" data-amount-index="1">Lower $250 to $150</button></div>
 <output aria-live="polite">One qualifying row · $250.00</output>
 </div></div>
-<p>Both tables share the same amounts and column order. Step through the one-button variation below.</p>
+<p>Both sets of controls update both tables. Follow the one-button variation below to see which rows pass each check.</p>
 <div class="steps" role="group" aria-label="Query step" hidden>
 <button data-step="customer">1. Find customer</button>
 <button data-step="amount">2. Apply amount &gt; $200</button>
@@ -73,15 +73,16 @@ refund = (
     <span id="refund">.find(button(<em>"Refund"</em>))</span>
 )</code></pre>
 <output id="step-result" hidden></output></div></div>
-<details class="alternative"><summary>Use a Python lambda for the button check</summary>
-<p>Keep the typed currency comparison above. For these HTML buttons, you can replace the descendant query with a lambda that checks each candidate row’s descendants.</p>
+<div class="alternative split"><div><h3>Check each row with a lambda</h3>
+<p>A Python lambda is a small function written inline. Here, <code>filter()</code> passes each candidate row to <code>lambda r</code> as a read-only view. <code>any()</code> returns true if a button named Refund appears anywhere inside that row, even nested inside a cell.</p>
+<p>This replaces the <code>candidates.any(...)</code> line above. <code>within(order)</code> requires exactly one row to pass the complete rule. It checks only the conditions you specify. Then <code>find()</code> searches inside that row alone.</p></div>
 <div class="panel"><pre><code>order = candidates.filter(
     <b>lambda</b> r: any(
         e.tag == <em>"button"</em> and e.name == <em>"Refund"</em>
         for e in r.descendants
     )
 )
-refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></details>
+refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></div>
 <p class="note">This JavaScript illustration follows the <a href="two-alex-smiths.html">Python example you can run locally</a>.</p>
 </div>
 </section>
@@ -105,7 +106,8 @@ refund = page.within(order).find(button(<em>"Refund"</em>))</code></pre></div></
 </div></div>
 <div class="split">
 <div><h3>Use your own approval policy.</h3>
-<p>Each row stores its amount, currency and tier as attributes. <code>reads()</code> supplies those fields to the lambda, which calls your Python function for each pending order with a Refund button.</p>
+<p>Here the lambda calls your existing <code>requires_approval</code> function. <code>reads()</code> gives <code>lambda f</code> just three fields from each pending Alex Smith row with a Refund button. The lambda keeps the row when the converted amount exceeds the tier limit.</p>
+<p>For Silver, <code>f</code> supplies 400, EUR and Silver. The policy returns true because $440 exceeds $400. <code>within(eligible)</code> requires one surviving row before the final lookup.</p>
 <p>Raise Gold to $301. With both buttons present, two orders qualify. Remove Gold’s Refund button and only Silver qualifies. Lower Silver to €350 ($385) and neither qualifies.</p></div>
 <div class="panel"><div class="bar"><small>PYTHON</small><span>Approval policy · query excerpt</span></div>
 <pre><code>pending = (
@@ -153,7 +155,7 @@ refund = (
 <pre><code>python -m pip install https://raw.githubusercontent.com/coava/PrediQ/main/packages/python/0.3.0/prediq-0.3.0-py3-none-win_amd64.whl</code></pre></div>
 <p class="note"><a href="two-alex-smiths.html#run">Run the two-order example in Chrome →</a></p>
 <div class="links"><a href="https://github.com/coava/PrediQ/tree/main/packages/python/0.3.0">Python 3.12+ <span>Windows x64 wheel ↗</span></a><a href="https://github.com/coava/PrediQ/blob/main/docs/getting-started.md#rust-quick-start">Rust <span>Build from source ↗</span></a><a href="https://github.com/coava/PrediQ/tree/main/packages/nuget/0.3.0">C# · .NET 11 <span>Five NuGet packages ↗</span></a></div></section>
-<script src="orders.js"></script></main>
+<script src="orders.js?controls=amounts"></script></main>
 <footer>PrediQ · MIT or Apache 2.0 <a href="https://github.com/coava/PrediQ/issues">Report an issue ↗</a></footer>
 </body>
 </html>
