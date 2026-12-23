@@ -19,3 +19,6 @@ __pycache__/
 Thumbs.db
 *.gguf
 *.safetensors
+
+# Private outreach drafts
+outreach/
