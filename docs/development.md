@@ -14,7 +14,7 @@ make verify OUT=target/example
 
 Choose a new output directory for each recording. Use `QUERY=proposal.json` with `make verify` to check a different query against the saved answer.
 
-## Test and push from local-dev
+## Test from local-dev
 
 Run the local checks first. Use a logged-in, unlocked Windows x64 desktop with Chrome, ChromeDriver, Rust with Clippy and rustfmt, .NET 11, uv and PowerShell 7.3 or newer. Keep the temporary WPF windows unobscured.
 
@@ -22,17 +22,7 @@ Run the local checks first. Use a logged-in, unlocked Windows x64 desktop with C
 make test-all
 ```
 
-This runs the Rust build, workspace tests and lint, Chrome integration checks, Python wheel tests, Selenium and Playwright examples and tests, Windows UI Automation fixtures and clean NuGet consumer tests. It stops on the first failing command. Benchmarks, macOS validation and the live model server test are separate. Firefox checks depend on the optional driver setup.
-
-After reviewing the changes, run the following command from `local-dev`.
-
-```powershell
-make git-push "Add scoped Windows controls"
-```
-
-This stages **all** changes with `git add -A`, commits the message, pushes `local-dev` directly to `origin/main`, checks out `main`, runs `git pull` using its configured upstream and returns to `local-dev`. A failed commit or push stops the sequence. If pull fails, the helper still attempts to return to `local-dev`. A successful remote push stays in effect.
-
-Use a single quoted argument for the message. For messages that Make might interpret as flags or assignments, use `make git-push COMMENT="Fix x=y"`. The push target does not run tests or change versions or tags.
+This runs the Rust build, workspace tests and lint, Chrome integration checks, Python wheel tests, Selenium and Playwright examples and tests, Windows UI Automation fixtures and clean NuGet consumer tests. It stops on the first failing command. Benchmarks and macOS validation are separate. Firefox checks depend on the optional driver setup.
 
 ## 📊 Benchmarks and query diagnostics
 

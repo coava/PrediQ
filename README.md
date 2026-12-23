@@ -267,18 +267,11 @@ See the [complete example](examples/python/interop.py) and the [native elements 
 
 Portable queries can be saved as JSON and replayed without a browser. Native callbacks stay in the host language.
 
-<a id="locator-migration-experimental"></a>
-
-## 🧪 Locator migration (experimental)
-
-> [!IMPORTANT]
-> [Locator migration](docs/locator-migration.md) is experimental and not part of the 0.3.0 release until its evaluation is published. A model proposes a typed query for an XPath or CSS locator. PrediQ checks the result against the original selection before emitting code.
-
 <a id="roadmap"></a>
 
 ## 🗺️ Roadmap
 
-- **Query proposals.** Evaluate locator migration on unseen sites and publish the [model training results](docs/locator-migration.md#model-training-roadmap).
+- **Locator migration.** A model proposes a typed PrediQ query for an existing XPath or CSS locator, and PrediQ checks it against the original selection before emitting code. Planned once its evaluation on unseen sites is published.
 - **More languages.** TypeScript and Java bindings, and Python and C# on Linux and macOS, over the same portable query protocol.
 - **Desktop automation.** Expand [Windows UI Automation](sdk/csharp/PrediQ.Windows/README.md) testing beyond WPF and WinForms and validate the macOS adapter on a Mac.
 - **Benchmark review.** Human readability and debugging trials for the 50-case comparison, and real-world provenance for its business-rule cases.

@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/prediq-optimizer", "crates/prediq-core", "crates/prediq", "crates/prediq-browser", "crates/prediq-native", "crates/prediq-assist", "crates/prediq-windows", "crates/prediq-macos"]
+members = ["crates/prediq-optimizer", "crates/prediq-core", "crates/prediq", "crates/prediq-browser", "crates/prediq-native", "crates/prediq-windows", "crates/prediq-macos"]
 resolver = "3"
 
 [workspace.package]

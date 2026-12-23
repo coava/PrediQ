@@ -22,3 +22,18 @@ Thumbs.db
 
 # Private outreach drafts
 outreach/
+
+# Personal experiments and notes
+scripts/learn/
+fixtures/apps/
+docs/prediq_agentic_rl_learning_notes.md
+
+# Unreleased locator migration and maintainer helpers
+crates/prediq-assist/
+examples/propose.rs
+examples/mine.rs
+examples/sft.rs
+examples/harden.rs
+examples/migrate.rs
+docs/locator-migration.md
+local/

@@ -1,26 +1,8 @@
 .DEFAULT_GOAL := help
 
-# In positional mode the rest of the command line is a message, even if a
-# word names a target. Never expand the message as Make code or shell syntax.
-ifeq ($(firstword $(value MAKECMDGOALS)),git-push)
-push_words := $(wordlist 2,$(words $(value MAKECMDGOALS)),$(value MAKECMDGOALS))
-ifeq ($(origin COMMENT),command line)
-ifneq ($(strip $(push_words)),)
-$(error Supply either a positional message or COMMENT, not both)
-endif
-override export PREDIQ_COMMIT_MESSAGE := $(value COMMENT)
-else
-override export PREDIQ_COMMIT_MESSAGE := $(push_words)
-endif
-ifeq ($(strip $(PREDIQ_COMMIT_MESSAGE)),)
-$(error Usage: make git-push "Your commit message")
-endif
-.PHONY: git-push
-.SUFFIXES:
-git-push:
-	pwsh -NoProfile -File scripts/git-push.ps1
-.DEFAULT: ;
-else
+# Optional maintainer-only targets kept outside the repository.
+-include $(wildcard local/*.mk)
+ifndef LOCAL_GOAL
 
 HEADLESS ?= 0
 URL ?=
@@ -28,14 +10,13 @@ OUT ?= target/recording
 SNAPSHOT ?= $(OUT)/snapshot.json
 QUERY ?= $(OUT)/query.json
 ANSWER ?= $(OUT)/answer.json
-LLM_URL ?= http://127.0.0.1:8080/v1
 HINT ?=
 LOG ?=
 
 browser_args = $(if $(filter 1 true yes,$(HEADLESS)),--headless) $(if $(URL),--url "$(URL)")
 replay_cmd = cargo run --locked --example replay --
 
-.PHONY: help rust csharp firefox snapshot record replay verify propose demo build test test-browser lint check
+.PHONY: help rust csharp firefox snapshot record replay verify demo build test test-browser lint check
 
 # GNU Make sets MAKE_TERMOUT when stdout is a terminal.
 ifneq ($(MAKE_TERMOUT),)
@@ -67,7 +48,6 @@ PrediQ  |  make TARGET [NAME=value ...]
     record         Capture URL into a new OUT directory (default target/recording)
     replay         Print query results from OUT without launching a browser
     verify         Compare results with the recorded answer in OUT
-    propose        Ask a local model (LLM_URL) for a query that verifies against ANSWER
                    Add LOG=runs.jsonl to append each run as a training trajectory
     Override SNAPSHOT, QUERY or ANSWER to use individual JSON files
 
@@ -86,7 +66,6 @@ PrediQ  |  make TARGET [NAME=value ...]
     lint           Check Rust formatting and Clippy warnings
     check          Run build, test and lint
     $(call help_color,32,test-all)       Run Windows x64 build, lint, Chrome, SDK and desktop tests
-    $(call help_color,33,git-push) "message"  Stage all, commit local-dev, push to main and sync local main
     help           Show this list (also the default)
 
   Examples
@@ -95,7 +74,6 @@ PrediQ  |  make TARGET [NAME=value ...]
     make record URL=https://example.com/ OUT=target/example
     make verify OUT=target/example
     make replay OUT=target/example QUERY=proposal.json
-    make propose SNAPSHOT=conformance/customers.json ANSWER=conformance/alex.answer.json
 endef
 
 help:
@@ -157,9 +135,6 @@ replay:
 
 verify:
 	$(replay_cmd) "$(SNAPSHOT)" "$(QUERY)" "$(ANSWER)"
-
-propose:
-	cargo run --quiet --locked -p prediq-assist --example propose -- "$(SNAPSHOT)" "$(ANSWER)" --url "$(LLM_URL)" $(if $(HINT),--hint "$(HINT)") $(if $(LOG),--log "$(LOG)") --verbose
 
 build:
 	cargo build --locked --workspace
