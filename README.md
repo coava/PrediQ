@@ -8,7 +8,7 @@ PrediQ is a standalone UI query engine for **Rust, Python and C#**. You can also
 
 Navigate parents, children, ancestors, descendants, siblings, rows and cells, and combine typed queries with lambdas, reusable functions and third-party libraries.
 
-> **Think LINQ for UI automation.** Query live browsers and desktop applications using familiar predicates and relationships. Unlike LINQ to XML, PrediQ can return native UI elements you can interact with directly, such as Selenium's `IWebElement` or Windows' `AutomationElement`.
+> **Think LINQ for UI automation.** Query live browsers and desktop applications using familiar predicates and relationships. Unlike LINQ to XML, PrediQ can return native UI elements you can interact with directly, such as Selenium's `IWebElement`, Playwright's `ILocator` or Windows' `AutomationElement`.
 
 PrediQ handles element discovery, filtering, scope resolution and ambiguity detection. Inspect query execution with `explain()` and verify portable queries against saved DOM snapshots without opening a browser.
 
