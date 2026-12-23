@@ -127,7 +127,7 @@ Chrome opens the [customer page](../conformance/customers.html). The [script](..
 cargo run --locked --example browser -- --url https://example.com/ --headless
 ```
 
-This prints the title, the H1 headings and the number of visible links. It never clicks.
+This prints the title, any H1 headings and the number of visible links. It never clicks.
 
 **Step 4. Write your own.** Copy [examples/browser.rs](../examples/browser.rs) and change the navigation and lookups. The building blocks are `el("tag")`, helpers such as `button("Save")`, `row()` and `cell()`, conditions such as `.text(...)`, `.id(...)`, `.attr(name, value)` and `.enabled()`, and relationships such as `.has_cell(...)` and `.in_row(...)`. Scopes come from `page.within(...)`. Lookups are `find` (exactly one), `find_all` (document order), `count` and `explain`.
 
