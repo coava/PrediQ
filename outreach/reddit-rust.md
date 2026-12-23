@@ -49,7 +49,7 @@ The task: click Refund for the order that needs manager approval. The rule lives
 
 Each error also says which step of the query failed, so you know whether the row or the button was the problem.
 
-You can try all three cases in the interactive demo: https://coava.github.io/PrediQ/#approval (the demo's examples are in Python; in Rust the rule is an ordinary closure, and the ambiguity rules are the same).
+You can try all three cases in the interactive demo button in README (the demo's examples are in Python; in Rust the rule is an ordinary closure, and the ambiguity rules are the same).
 
 ## Design decision 1: one query tree, serialized with Serde
 
@@ -85,9 +85,6 @@ If a click navigates the page away mid-action, PrediQ reports that the outcome i
 - 0.3.0 is a developer preview for Windows x64. It isn't on crates.io yet, so you add it as a path dependency from the checkout, and it needs edition 2024. macOS Accessibility support is planned.
 - Offline evaluation returns snapshot identities and values, never live handles. That's by design, but it limits what you can do without a browser.
 
-
-Repo (MIT or Apache 2.0): https://github.com/coava/PrediQ
-Interactive demo (runs in the browser): https://coava.github.io/PrediQ/
 
 I built this with Claude (Anthropic) and Codex (OpenAI) as AI collaborators. They're credited in the repo, and I reviewed and own the design.
 
