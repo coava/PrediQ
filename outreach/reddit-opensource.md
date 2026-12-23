@@ -1,5 +1,5 @@
 ---
-title: "I built PrediQ, an open-source UI query engine that lets you find elements using relationships, lambdas and business logic"
+title: "I built PrediQ, an open-source XPath alternative for UI automation with lambdas and business rules"
 subreddit: r/opensource
 flair: Promotional
 submit: https://www.reddit.com/r/opensource/submit
